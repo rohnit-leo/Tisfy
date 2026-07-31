@@ -243,7 +243,7 @@ export function App() {
         )}
 
         {activeView === "ai-routine" && (
-          <div className="py-8 bg-stone-950 min-h-screen">
+          <div className="py-8 bg-[#FDFCFB] min-h-screen">
             <AIRoutineBuilder
               products={sampleProducts}
               onSelectProduct={(p) => setQuickViewProduct(p)}
@@ -252,7 +252,7 @@ export function App() {
         )}
 
         {activeView === "quiz" && (
-          <div className="py-12 bg-stone-50 min-h-screen">
+          <div className="py-12 bg-white min-h-screen">
             <HairSkinQuiz
               products={sampleProducts}
               onSelectProduct={(p) => setQuickViewProduct(p)}
@@ -264,7 +264,7 @@ export function App() {
         {activeView === "salon-pro" && <SalonProHub />}
 
         {activeView === "authenticity" && (
-          <div className="py-12 bg-stone-50 min-h-screen">
+          <div className="py-12 bg-white min-h-screen">
             <AuthenticityVerification />
           </div>
         )}
@@ -280,14 +280,6 @@ export function App() {
 
       {/* Global Footer with Developer Credit */}
       <Footer setActiveView={setActiveView} />
-
-      {/* Smart Floating Control Bar */}
-      <SmartFloatingMenu
-        setActiveView={setActiveView}
-        cartCount={cartItems.reduce((sum, item) => sum + item.quantity, 0)}
-        onOpenCart={() => setIsCartOpen(true)}
-        onOpenSearch={() => setIsSearchModalOpen(true)}
-      />
 
       {/* Product Quick View Detail Modal */}
       <ProductDetailModal

@@ -45,15 +45,12 @@ export const SiteLoader: React.FC<SiteLoaderProps> = ({ onComplete }) => {
       <div className="relative flex flex-col items-center text-center max-w-sm space-y-6">
         {/* Animated Brand Logo Container */}
         <div className="relative">
-          <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-white shadow-xl border border-black/5 p-4 flex items-center justify-center transform transition-transform duration-700 hover:scale-105">
+          <div className="h-28 w-auto sm:h-32 transform transition-transform duration-700 hover:scale-105">
             <img
               src="https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/IMG_3161.PNG"
               alt="Tisfy Shop Logo"
-              className="w-full h-full object-contain animate-fade-in"
+              className="h-full w-auto object-contain animate-fade-in"
             />
-          </div>
-          <div className="absolute -bottom-2 -right-2 bg-[#C5A059] text-white p-1.5 rounded-full shadow-md">
-            <Sparkles className="w-4 h-4" />
           </div>
         </div>
 

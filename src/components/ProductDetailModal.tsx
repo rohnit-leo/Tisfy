@@ -264,7 +264,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           </div>
                           {r.verifiedPro && (
                             <span className="text-[10px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-semibold inline-block">
-                              ✓ {r.userRole || "Verified Beauty Specialist"}
+                               {r.userRole || "Verified Beauty Specialist"}
                             </span>
                           )}
                           <p className="text-stone-600 text-xs mt-1">{r.comment}</p>

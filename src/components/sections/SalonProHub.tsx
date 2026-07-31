@@ -13,7 +13,7 @@ export const SalonProHub: React.FC = () => {
     e.preventDefault();
     if (!salonName || !phone) return;
 
-    const message = `💈 *NEW SALON PRO WHOLESALE ENQUIRY - TISFY SHOP*
+    const message = `*NEW SALON PRO WHOLESALE ENQUIRY - TISFY SHOP*
 -----------------------------------
 • *Salon Name:* ${salonName}
 • *Owner / Stylist:* ${ownerName}

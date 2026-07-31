@@ -142,7 +142,7 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                   <td className="p-3 font-semibold text-stone-900 bg-stone-50">Authenticity Guarantee</td>
                   {comparedProducts.map((p) => (
                     <td key={p.id} className="p-3 text-center border-l border-stone-200 text-emerald-700 font-semibold">
-                      ✓ Verified Import Batch Code
+                       Verified Import Batch Code
                     </td>
                   ))}
                 </tr>

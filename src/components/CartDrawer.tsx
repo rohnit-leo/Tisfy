@@ -73,22 +73,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         </div>
 
         {/* Free Shipping Progress Bar */}
-        <div className="bg-amber-50 px-6 py-3 border-b border-amber-200/80 text-xs text-amber-950 font-medium">
-          {subtotal >= 999 ? (
-            <div className="flex items-center gap-2 text-emerald-800 font-semibold">
+        <div className="bg-[#F5F2ED] px-6 py-3 border-b border-[#C5A059]/20 text-xs text-[#141414] font-bold">
+          {subtotal >= 3000 ? (
+            <div className="flex items-center gap-2 text-emerald-800">
               <Truck className="w-4 h-4 text-emerald-600" />
-              <span>🎉 Congratulations! You unlocked Free Express Shipping!</span>
+              <span>Congratulations! You unlocked Free Express Shipping!</span>
             </div>
           ) : (
             <div>
-              <div className="flex justify-between mb-1 text-[11px]">
-                <span>Add ₹{(999 - subtotal).toLocaleString("en-IN")} more for Free Delivery</span>
-                <span>₹{subtotal} / ₹999</span>
+              <div className="flex justify-between mb-1 text-[11px] font-bold text-[#141414]">
+                <span>Add ₹{(3000 - subtotal).toLocaleString("en-IN")} more for Free Delivery</span>
+                <span>₹{subtotal.toLocaleString("en-IN")} / ₹3,000</span>
               </div>
-              <div className="w-full bg-amber-200/80 h-1.5 rounded-full overflow-hidden">
+              <div className="w-full bg-[#141414]/10 h-1.5 rounded-full overflow-hidden">
                 <div
-                  className="bg-amber-600 h-full transition-all duration-300"
-                  style={{ width: `${Math.min(100, (subtotal / 999) * 100)}%` }}
+                  className="bg-[#C5A059] h-full transition-all duration-300"
+                  style={{ width: `${Math.min(100, (subtotal / 3000) * 100)}%` }}
                 ></div>
               </div>
             </div>
@@ -194,8 +194,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </button>
             </div>
             {discountApplied && (
-              <p className="text-[11px] text-emerald-700 font-medium mt-1">
-                ✓ 10% Special Discount Applied!
+              <p className="text-[11px] text-emerald-700 font-bold mt-1">
+                 10% Special Discount Applied!
               </p>
             )}
           </div>
@@ -203,29 +203,29 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Order Summary Footer & WhatsApp Checkout Trigger */}
         {items.length > 0 && (
-          <div className="p-6 bg-white border-t border-stone-200 space-y-3">
-            <div className="space-y-1.5 text-xs text-stone-600">
+          <div className="p-6 bg-white border-t border-black/5 space-y-3">
+            <div className="space-y-1.5 text-xs text-[#141414]/70">
               <div className="flex justify-between">
                 <span>Subtotal</span>
-                <span className="font-medium text-stone-900">
+                <span className="font-bold text-[#141414]">
                   ₹{subtotal.toLocaleString("en-IN")}
                 </span>
               </div>
               {discountAmount > 0 && (
-                <div className="flex justify-between text-emerald-700 font-medium">
+                <div className="flex justify-between text-emerald-700 font-bold">
                   <span>Promo Discount (10%)</span>
                   <span>-₹{discountAmount.toLocaleString("en-IN")}</span>
                 </div>
               )}
               <div className="flex justify-between">
                 <span>Shipping Fee</span>
-                <span className="font-medium text-stone-900">
+                <span className="font-bold text-[#141414]">
                   {shippingFee === 0 ? "FREE" : `₹${shippingFee}`}
                 </span>
               </div>
-              <div className="flex justify-between text-sm font-bold text-stone-900 pt-2 border-t border-stone-100">
+              <div className="flex justify-between text-sm font-bold text-[#141414] pt-2 border-t border-black/5">
                 <span>Grand Total</span>
-                <span className="font-serif text-lg text-amber-900">
+                <span className="font-serif text-lg text-[#C5A059]">
                   ₹{grandTotal.toLocaleString("en-IN")}
                 </span>
               </div>
@@ -233,14 +233,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
             <button
               onClick={onProceedToCheckout}
-              className="w-full py-3.5 bg-stone-900 hover:bg-amber-800 text-white rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all"
+              className="w-full py-3.5 bg-[#C5A059] hover:bg-[#B38F48] text-[#141414] rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all"
             >
               <span>Proceed to WhatsApp Checkout</span>
-              <ArrowRight className="w-4 h-4 text-amber-300" />
+              <ArrowRight className="w-4 h-4" />
             </button>
 
-            <p className="text-[10px] text-center text-stone-400 font-medium">
-              🔒 Seamless order dispatch directly via TISFY SHOP WhatsApp Helpline (6363250118)
+            <p className="text-[10px] text-center text-[#141414]/60 font-bold">
+              Secure order dispatch directly via TISFY SHOP WhatsApp Helpline (6363250118)
             </p>
           </div>
         )}

@@ -67,23 +67,23 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       : "";
 
     // Build Formatted WhatsApp Message
-    const whatsappPayload = `🛍️ *NEW OFFICIAL ORDER - TISFY SHOP*
+    const whatsappPayload = `*NEW OFFICIAL ORDER - TISFY SHOP*
 -----------------------------------
-👤 *CUSTOMER DETAILS:*
+*CUSTOMER DETAILS:*
 • *Name:* ${form.name}
 • *Phone:* ${form.phone}
 • *Email:* ${form.email || "N/A"}
 • *Customer Type:* ${form.customerType === "salon_pro" ? "Salon Professional / Owner" : "Retail Customer"}
 ${form.salonName ? `• *Salon Name:* ${form.salonName}\n` : ""}${form.gstNumber ? `• *GSTIN:* ${form.gstNumber}\n` : ""}
-📍 *SHIPPING ADDRESS:*
+*SHIPPING ADDRESS:*
 ${form.address}, ${form.city}, ${form.state} - ${form.pincode}
 ${form.orderNotes ? `• *Order Notes:* ${form.orderNotes}\n` : ""}
 -----------------------------------
-📦 *ORDERED PRODUCTS (${items.length} Items):*
+*ORDERED PRODUCTS (${items.length} Items):*
 ${itemsListString}
 
 -----------------------------------
-💰 *ORDER SUMMARY:*
+*ORDER SUMMARY:*
 • *Subtotal:* ₹${subtotal.toLocaleString("en-IN")}
 • *Shipping:* ${shippingFee === 0 ? "FREE EXPRESS DELIVERY" : `₹${shippingFee}`}
 • *GRAND TOTAL:* ₹${grandTotal.toLocaleString("en-IN")}

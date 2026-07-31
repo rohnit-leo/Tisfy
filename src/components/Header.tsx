@@ -58,42 +58,26 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
+    <>
     <header className="sticky top-0 z-40 bg-[#FDFCFB]/95 backdrop-blur-md border-b border-black/5 transition-all">
       {/* Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-[#141414] hover:opacity-70 transition-opacity"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-
-          {/* Logo Image & Brand Name */}
-          <div
-            onClick={() => setActiveView("home")}
-            className="cursor-pointer flex items-center space-x-3 group"
-          >
-            <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-white border border-black/5 p-1 shadow-xs group-hover:scale-105 transition-transform">
-              <img
-                src="https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/IMG_3161.PNG"
-                alt="Tisfy Shop Logo"
-                className="w-full h-full object-contain"
-              />
+          {/* Logo Group */}
+          <div className="flex items-center">
+            {/* Logo Image */}
+            <div
+              onClick={() => setActiveView("home")}
+              className="cursor-pointer flex items-center group flex-shrink-0"
+            >
+              <div className="h-10 w-auto sm:h-12 lg:h-16 group-hover:scale-105 transition-transform duration-300">
+                <img
+                  src="https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/IMG_3161.PNG"
+                  alt="Tisfy Shop Logo"
+                  className="h-full w-auto object-contain"
+                />
+              </div>
             </div>
-            <div className="flex items-baseline space-x-1.5">
-              <span className="text-2xl sm:text-3xl font-serif font-black tracking-tight uppercase italic text-[#141414] group-hover:text-[#C5A059] transition-colors">
-                Tisfy
-              </span>
-              <span className="text-[10px] tracking-[0.25em] font-bold text-[#141414]/60 uppercase font-sans">
-                Shop
-              </span>
-            </div>
-            <span className="ml-2 hidden sm:inline-block bg-[#C5A059]/15 text-[#8F6F2C] text-[9px] uppercase font-bold tracking-widest px-2.5 py-0.5 rounded-full border border-[#C5A059]/30">
-              Exclusive Salon Care
-            </span>
           </div>
 
           {/* Desktop Navigation Links */}
@@ -163,29 +147,20 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Header Action Icons */}
-          <div className="flex items-center space-x-3 sm:space-x-4">
+          <div className="flex items-center space-x-1 sm:space-x-3 flex-shrink-0">
             {/* Search Trigger */}
             <button
               onClick={onOpenSearch}
-              className="p-2.5 text-[#141414] hover:text-[#C5A059] hover:bg-[#F5F2ED] rounded-full transition-all"
+              className="p-2 sm:p-2.5 text-[#141414] hover:text-[#C5A059] hover:bg-[#F5F2ED] rounded-full transition-all"
               title="Search products, brands, concerns"
             >
               <Search className="w-5 h-5" />
             </button>
 
-            {/* Product Comparison Trigger */}
-            <button
-              onClick={onOpenComparison}
-              className="hidden sm:flex p-2.5 text-[#141414] hover:text-[#C5A059] hover:bg-[#F5F2ED] rounded-full transition-all relative"
-              title="Compare Products"
-            >
-              <BarChart2 className="w-5 h-5" />
-            </button>
-
             {/* Wishlist Trigger */}
             <button
               onClick={onOpenWishlist}
-              className="p-2.5 text-[#141414] hover:text-[#C5A059] hover:bg-[#F5F2ED] rounded-full transition-all relative"
+              className="hidden sm:flex p-2.5 text-[#141414] hover:text-[#C5A059] hover:bg-[#F5F2ED] rounded-full transition-all relative"
               title="Wishlist"
             >
               <Heart className="w-5 h-5" />
@@ -199,15 +174,24 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Cart Trigger */}
             <button
               onClick={onOpenCart}
-              className="flex items-center gap-2 px-4 py-2 bg-[#C5A059] hover:bg-[#B38F48] text-[#141414] font-bold rounded-full text-xs tracking-wider uppercase transition-all shadow-sm"
+              className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 bg-[#C5A059] hover:bg-[#B38F48] text-[#141414] font-bold rounded-full text-xs tracking-wider uppercase transition-all shadow-sm"
             >
-              <ShoppingBag className="w-4 h-4 text-[#141414]" />
-              <span>Bag</span>
+              <ShoppingBag className="w-4 h-4 sm:w-4 sm:h-4 text-[#141414]" />
+              <span className="hidden sm:inline">Bag</span>
               {cartCount > 0 && (
                 <span className="bg-[#141414] text-white font-extrabold text-[10px] px-1.5 py-0.2 rounded-full">
                   {cartCount}
                 </span>
               )}
+            </button>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2 ml-1 text-[#141414] hover:opacity-70 transition-opacity"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
@@ -227,29 +211,32 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setActiveView("ingredients")}
             className="text-[#141414]/70 hover:text-[#C5A059] transition-colors flex items-center gap-1"
           >
-            <Sparkles className="w-3 h-3 text-[#C5A059]" /> Ingredients
+            Ingredients
           </button>
           <button
             onClick={() => setActiveView("journal")}
             className="text-[#141414]/70 hover:text-[#C5A059] transition-colors flex items-center gap-1"
           >
-            <FileText className="w-3 h-3 text-[#C5A059]" /> Journal
+            Journal
           </button>
         </div>
       </div>
 
+    </header>
+
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 top-28 bg-stone-900/60 backdrop-blur-sm z-50 flex justify-start">
-          <div className="w-4/5 max-w-sm bg-white h-full p-6 overflow-y-auto shadow-xl flex flex-col justify-between">
+        <div className="lg:hidden fixed inset-0 z-50 flex justify-start">
+          <div className="absolute inset-0 bg-[#141414]/40 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)}></div>
+          <div className="relative w-[85%] max-w-sm bg-[#FDFCFB] h-full p-6 overflow-y-auto shadow-xl flex flex-col justify-between">
             <div>
-              <div className="flex justify-between items-center pb-4 mb-4 border-b border-stone-200">
-                <span className="font-serif font-bold text-lg text-stone-900">
-                  Navigation Menu
+              <div className="flex justify-between items-center pb-4 mb-4 border-b border-black/10">
+                <span className="font-serif font-normal text-xl text-[#141414]">
+                  Menu
                 </span>
                 <button
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-1 text-stone-500"
+                  className="p-1 text-[#141414]/60 hover:text-[#141414]"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -384,6 +371,6 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 };

@@ -126,8 +126,7 @@ export const AIRoutineBuilder: React.FC<AIRoutineBuilderProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#C5A059]/15 text-[#8F6F2C] rounded-full text-xs font-bold uppercase tracking-wider border border-[#C5A059]/30">
-            <Sparkles className="w-4 h-4 text-[#C5A059] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#C5A059]/15 text-[#8F6F2C] rounded-full text-[10px] font-bold uppercase tracking-[0.2em] border border-[#C5A059]/30">
             <span>AI Powered Salon Concierge</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-[#141414]">
@@ -199,7 +198,7 @@ export const AIRoutineBuilder: React.FC<AIRoutineBuilderProps> = ({
                             : "bg-white text-[#141414]/70 border-black/10 hover:border-[#C5A059]"
                         }`}
                       >
-                        {isSelected ? "✓ " : "+ "}
+                        {isSelected ? " " : "+ "}
                         {concern}
                       </button>
                     );
@@ -272,8 +271,8 @@ export const AIRoutineBuilder: React.FC<AIRoutineBuilderProps> = ({
 
                 {/* Morning Routine Timeline */}
                 <div>
-                  <h4 className="font-serif font-bold text-sm text-stone-200 uppercase tracking-wider mb-3 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-400"></span>
+                  <h4 className="font-serif font-bold text-sm text-[#141414] uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#C5A059]"></span>
                     Morning Salon Regimen
                   </h4>
                   <div className="space-y-3">
@@ -282,26 +281,26 @@ export const AIRoutineBuilder: React.FC<AIRoutineBuilderProps> = ({
                       return (
                         <div
                           key={idx}
-                          className="p-4 bg-stone-950/80 rounded-2xl border border-stone-800/80 space-y-2 text-xs"
+                          className="p-4 bg-white rounded-2xl border border-black/5 space-y-2 text-xs shadow-xs"
                         >
                           <div className="flex justify-between items-center">
-                            <span className="font-bold text-amber-400">
+                            <span className="font-bold text-[#C5A059]">
                               Step {step.step}: {step.category}
                             </span>
                             {matched && (
                               <button
                                 onClick={() => onSelectProduct(matched)}
-                                className="text-[10px] text-amber-300 underline font-semibold"
+                                className="text-[10px] text-[#C5A059] underline font-bold"
                               >
-                                View Product Page
+                                View Product
                               </button>
                             )}
                           </div>
-                          <p className="text-stone-300 font-medium">{step.recommendedProduct}</p>
-                          <p className="text-stone-400 text-[11px] leading-relaxed">
+                          <p className="text-[#141414] font-bold">{step.recommendedProduct}</p>
+                          <p className="text-[#141414]/70 text-[11px] leading-relaxed">
                             {step.action}
                           </p>
-                          <div className="p-2 bg-stone-900 rounded-lg text-[10px] text-amber-200/90 italic">
+                          <div className="p-2 bg-[#F5F2ED] rounded-lg text-[10px] text-[#141414]/80 italic border border-black/5">
                             💡 Pro Tip: {step.proTip}
                           </div>
                         </div>
@@ -312,28 +311,28 @@ export const AIRoutineBuilder: React.FC<AIRoutineBuilderProps> = ({
 
                 {/* Weekly Special Mask */}
                 {result.weeklySpecial && (
-                  <div className="p-4 bg-gradient-to-r from-amber-950/40 to-stone-900 rounded-2xl border border-amber-700/50 text-xs space-y-1">
-                    <span className="font-bold text-amber-300 uppercase tracking-wider text-[10px]">
+                  <div className="p-4 bg-[#141414] rounded-2xl border border-black/10 text-xs space-y-1 shadow-md">
+                    <span className="font-bold text-[#C5A059] uppercase tracking-wider text-[10px]">
                       ★ Weekly Intensive Treatment ({result.weeklySpecial.frequency})
                     </span>
                     <p className="font-bold text-white text-sm">
                       {result.weeklySpecial.treatment}
                     </p>
-                    <p className="text-stone-300 text-[11px]">
+                    <p className="text-white/70 text-[11px]">
                       {result.weeklySpecial.proAdvice}
                     </p>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="h-full flex flex-col items-center justify-center text-center py-16 space-y-4 text-stone-500">
-                <div className="w-16 h-16 bg-stone-800 text-amber-400 rounded-2xl flex items-center justify-center">
+              <div className="h-full flex flex-col items-center justify-center text-center py-16 space-y-4 text-[#141414]/50">
+                <div className="w-16 h-16 bg-white border border-black/5 text-[#C5A059] rounded-2xl flex items-center justify-center shadow-sm">
                   <Sparkles className="w-8 h-8" />
                 </div>
-                <h4 className="font-serif font-bold text-lg text-stone-300">
-                  Awaiting Your Profile Input
+                <h4 className="font-serif font-normal text-xl text-[#141414]">
+                  Awaiting Profile Input
                 </h4>
-                <p className="text-xs text-stone-400 max-w-sm leading-relaxed">
+                <p className="text-xs text-[#141414]/60 max-w-sm leading-relaxed">
                   Select your hair texture, skin type, and concerns on the left to trigger the AI formulation engine.
                 </p>
               </div>

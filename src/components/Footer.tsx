@@ -98,20 +98,12 @@ export const Footer: React.FC<FooterProps> = ({ setActiveView, setSelectedCatego
         {/* Column 1: Brand Info & Address */}
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center space-x-3">
-            <div className="h-10 w-10 rounded-xl bg-white border border-black/10 p-1 shadow-xs">
+            <div className="h-20 w-auto group-hover:scale-105 transition-transform duration-300">
               <img
                 src="https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/IMG_3161.PNG"
                 alt="Tisfy Shop Logo"
-                className="w-full h-full object-contain"
+                className="h-full w-auto object-contain"
               />
-            </div>
-            <div className="flex items-baseline space-x-1.5">
-              <span className="font-serif text-2xl font-black italic tracking-tight uppercase text-[#141414]">
-                Tisfy
-              </span>
-              <span className="text-[10px] tracking-[0.2em] font-bold text-[#141414]/60 uppercase font-sans">
-                Shop
-              </span>
             </div>
           </div>
           <p className="text-xs text-[#141414]/70 leading-relaxed pr-4">

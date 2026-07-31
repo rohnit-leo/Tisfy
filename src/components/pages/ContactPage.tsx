@@ -9,7 +9,7 @@ export const ContactPage: React.FC = () => {
     e.preventDefault();
     if (!form.name || !form.phone) return;
 
-    const message = `📩 *NEW WEBSITE CONTACT ENQUIRY - TISFY SHOP*
+    const message = `*NEW WEBSITE CONTACT ENQUIRY - TISFY SHOP*
 • *Name:* ${form.name}
 • *Phone:* ${form.phone}
 • *Email:* ${form.email || "N/A"}

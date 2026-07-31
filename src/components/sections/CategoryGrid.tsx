@@ -110,17 +110,16 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
 
                 <div className="p-3 sm:p-5 flex items-center justify-between">
                   <div>
-                    <div className="flex items-center gap-1.5 text-[#C5A059] font-bold text-[9px] sm:text-xs mb-0.5 sm:mb-1">
-                      <Icon className="w-3 h-3 shrink-0" />
-                      <span className="truncate max-w-[120px] sm:max-w-none">{cat.subtitle}</span>
+                    <div className="text-[#C5A059] font-bold text-[9px] sm:text-[10px] mb-0.5 sm:mb-1 uppercase tracking-wider">
+                      <span className="truncate max-w-[120px] sm:max-w-[200px] block">{cat.subtitle}</span>
                     </div>
                     <h3 className="font-serif font-bold text-[#141414] text-xs sm:text-lg group-hover:text-[#C5A059] transition-colors">
                       {cat.title}
                     </h3>
                   </div>
 
-                  <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-[#F5F2ED] group-hover:bg-[#C5A059] group-hover:text-white flex items-center justify-center transition-all shrink-0 ml-2 sm:ml-4">
-                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#141414] group-hover:text-white" />
+                  <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-full border border-black/10 group-hover:bg-[#C5A059] group-hover:border-[#C5A059] group-hover:text-white flex items-center justify-center transition-all shrink-0 ml-2 sm:ml-4">
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#141414] group-hover:text-white" />
                   </div>
                 </div>
               </div>

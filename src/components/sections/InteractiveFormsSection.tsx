@@ -31,31 +31,31 @@ export const InteractiveFormsSection: React.FC = () => {
 
     let payload = "";
     if (activeFormTab === "wholesale") {
-      payload = `💈 *SALON PRO WHOLESALE ENQUIRY - TISFY SHOP*
+      payload = `*SALON PRO WHOLESALE ENQUIRY - TISFY SHOP*
 Name: ${form.name}
 Phone: ${form.phone}
 Email: ${form.email || "N/A"}
 City: ${form.city}
 Note: ${form.message || "Requesting wholesale price list for backbar products."}`;
     } else if (activeFormTab === "consultation") {
-      payload = `✨ *PRODUCT & FORMULATION CONSULTATION*
+      payload = `*PRODUCT & FORMULATION CONSULTATION*
 Name: ${form.name}
 Phone: ${form.phone}
 Query: ${form.message}`;
     } else if (activeFormTab === "distributor") {
-      payload = `🏢 *DISTRIBUTOR PARTNERSHIP REQUEST*
+      payload = `*DISTRIBUTOR PARTNERSHIP REQUEST*
 Name: ${form.name}
 Phone: ${form.phone}
 City: ${form.city}
 Proposal: ${form.message}`;
     } else if (activeFormTab === "return") {
-      payload = `📦 *RETURN / AUTHENTICITY CLAIM*
+      payload = `*RETURN / AUTHENTICITY CLAIM*
 Order ID: ${form.orderId || "N/A"}
 Name: ${form.name}
 Phone: ${form.phone}
 Issue: ${form.message}`;
     } else {
-      payload = `📞 *INSTANT CALLBACK REQUEST*
+      payload = `*INSTANT CALLBACK REQUEST*
 Name: ${form.name}
 Phone: ${form.phone}
 Preferred Time: ${form.message || "ASAP"}`;

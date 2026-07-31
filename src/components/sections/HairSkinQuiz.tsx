@@ -86,11 +86,11 @@ export const HairSkinQuiz: React.FC<HairSkinQuizProps> = ({
                   }}
                   className={`p-4 rounded-2xl border text-left font-bold text-sm transition-all ${
                     answers.focusArea === "hair"
-                      ? "border-stone-900 bg-stone-900 text-white"
-                      : "border-stone-200 hover:border-amber-400"
+                      ? "border-[#C5A059] bg-[#C5A059] text-white"
+                      : "border-black/5 bg-[#F5F2ED] text-[#141414]/70 hover:border-[#C5A059]"
                   }`}
                 >
-                  💇‍♀️ Professional Haircare & Scalp Repair
+                  Professional Haircare & Scalp Repair
                 </button>
                 <button
                   type="button"
@@ -100,11 +100,11 @@ export const HairSkinQuiz: React.FC<HairSkinQuizProps> = ({
                   }}
                   className={`p-4 rounded-2xl border text-left font-bold text-sm transition-all ${
                     answers.focusArea === "skin"
-                      ? "border-stone-900 bg-stone-900 text-white"
-                      : "border-stone-200 hover:border-amber-400"
+                      ? "border-[#C5A059] bg-[#C5A059] text-white"
+                      : "border-black/5 bg-[#F5F2ED] text-[#141414]/70 hover:border-[#C5A059]"
                   }`}
                 >
-                  ✨ Dermaceutical Skincare & Facials
+                  Dermaceutical Skincare & Facials
                 </button>
               </div>
             </div>
@@ -168,7 +168,7 @@ export const HairSkinQuiz: React.FC<HairSkinQuizProps> = ({
               <div className="flex justify-between items-center bg-amber-50 p-4 rounded-2xl border border-amber-200">
                 <div>
                   <span className="text-amber-900 font-bold text-xs uppercase tracking-wider block">
-                    ✓ Diagnostic Complete
+                    Diagnostic Complete
                   </span>
                   <h3 className="font-serif text-lg font-bold text-stone-900 mt-0.5">
                     Your Customized Product Recommendations

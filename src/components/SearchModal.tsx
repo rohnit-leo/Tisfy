@@ -112,21 +112,23 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                           className="w-12 h-12 object-cover rounded-xl border border-stone-200"
                         />
                         <div>
-                          <span className="text-[10px] uppercase font-bold text-amber-800 block">
+                          <span className="text-[10px] uppercase font-bold text-[#C5A059] block">
                             {product.brand}
                           </span>
-                          <h4 className="font-serif font-semibold text-stone-900 text-xs">
+                          <h4 className="font-serif font-bold text-[#141414] text-xs">
                             {product.name}
                           </h4>
-                          <span className="text-[10px] text-stone-500">⭐ {product.rating}</span>
+                          <span className="text-[10px] text-[#141414]/60 flex items-center gap-1">
+                            <Star className="w-3 h-3 fill-current text-yellow-400" /> {product.rating}
+                          </span>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="font-serif font-bold text-stone-900 text-xs">
+                        <span className="font-serif font-bold text-[#141414] text-xs">
                           ₹{product.price.toLocaleString("en-IN")}
                         </span>
-                        <ArrowRight className="w-4 h-4 text-stone-400" />
+                        <ArrowRight className="w-4 h-4 text-[#141414]/40" />
                       </div>
                     </div>
                   ))}
