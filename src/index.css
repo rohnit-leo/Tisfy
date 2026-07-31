@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  --color-artistic-bg: #FDFCFB;
+  --color-artistic-surface: #F5F2ED;
+  --color-artistic-gold: #C5A059;
+  --color-artistic-dark: #141414;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #FDFCFB;
+    color: #141414;
+  }
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+  }
+}
