@@ -8,21 +8,22 @@ import {
   Phone,
   MapPin,
   ExternalLink,
-  Sparkles,
-  Scissors
+  MessageSquare
 } from "lucide-react";
 import { PageView, ProductCategory } from "../types";
 
 interface FooterProps {
   setActiveView: (view: PageView) => void;
-  setSelectedCategory: (cat: ProductCategory) => void;
+  setSelectedCategory?: (cat: ProductCategory) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ setActiveView, setSelectedCategory }) => {
   const handleCatClick = (cat: ProductCategory) => {
-    setSelectedCategory(cat);
-    setActiveView("shop");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (setSelectedCategory) {
+      setSelectedCategory(cat);
+      setActiveView("shop");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   const handleNavClick = (view: PageView) => {
@@ -31,62 +32,62 @@ export const Footer: React.FC<FooterProps> = ({ setActiveView, setSelectedCatego
   };
 
   return (
-    <footer className="bg-[#FDFCFB] text-[#141414] pt-16 pb-8 border-t border-black/10 font-sans">
+    <footer className="bg-gray-50 text-gray-900 pt-16 pb-8 border-t border-gray-200 font-sans">
       {/* Top Value Proposition Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 mb-12 border-b border-black/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 mb-12 border-b border-gray-200">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="flex items-start gap-4">
-            <div className="p-3 bg-[#F5F2ED] rounded-xl text-[#C5A059] border border-black/5">
-              <ShieldCheck className="w-6 h-6" />
+          <div className="flex flex-col items-center text-center gap-3">
+            <div className="p-3 bg-white rounded-full text-gray-900 shadow-sm border border-gray-100">
+              <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-[#141414] font-serif font-bold text-base mb-1">
-                100% Authentic Guarantee
+              <h4 className="font-bold text-sm mb-1">
+                100% Authentic
               </h4>
-              <p className="text-xs text-[#141414]/60 leading-relaxed">
-                Direct brand sourcing with verifiable import batch codes and genuine manufacturer seals.
+              <p className="text-xs text-gray-500">
+                Direct brand sourcing with genuine seals.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-4">
-            <div className="p-3 bg-[#F5F2ED] rounded-xl text-[#C5A059] border border-black/5">
-              <Truck className="w-6 h-6" />
+          <div className="flex flex-col items-center text-center gap-3">
+            <div className="p-3 bg-white rounded-full text-gray-900 shadow-sm border border-gray-100">
+              <Truck className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-[#141414] font-serif font-bold text-base mb-1">
-                Pan-India Express Shipping
+              <h4 className="font-bold text-sm mb-1">
+                Express Shipping
               </h4>
-              <p className="text-xs text-[#141414]/60 leading-relaxed">
-                Free express delivery on orders above ₹999. Temperature-controlled protective packaging.
+              <p className="text-xs text-gray-500">
+                Free delivery on orders above ₹999.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-4">
-            <div className="p-3 bg-[#F5F2ED] rounded-xl text-[#C5A059] border border-black/5">
-              <Award className="w-6 h-6" />
+          <div className="flex flex-col items-center text-center gap-3">
+            <div className="p-3 bg-white rounded-full text-gray-900 shadow-sm border border-gray-100">
+              <Award className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-[#141414] font-serif font-bold text-base mb-1">
-                Salon Quality & Pro Grade
+              <h4 className="font-bold text-sm mb-1">
+                Pro Grade
               </h4>
-              <p className="text-xs text-[#141414]/60 leading-relaxed">
-                Trusted by 5,000+ hair colorists, salon owners, and celebrity stylists across India.
+              <p className="text-xs text-gray-500">
+                Trusted by 5,000+ hair colorists & salons.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-4">
-            <div className="p-3 bg-[#F5F2ED] rounded-xl text-[#C5A059] border border-black/5">
-              <Headphones className="w-6 h-6" />
+          <div className="flex flex-col items-center text-center gap-3">
+            <div className="p-3 bg-white rounded-full text-gray-900 shadow-sm border border-gray-100">
+              <Headphones className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-[#141414] font-serif font-bold text-base mb-1">
-                Direct Concierge Support
+              <h4 className="font-bold text-sm mb-1">
+                24/7 Support
               </h4>
-              <p className="text-xs text-[#141414]/60 leading-relaxed">
-                Instant consultation & order assistance on 6363250118 with hair care experts.
+              <p className="text-xs text-gray-500">
+                Instant consultation on 6363250118.
               </p>
             </div>
           </div>
@@ -98,193 +99,163 @@ export const Footer: React.FC<FooterProps> = ({ setActiveView, setSelectedCatego
         {/* Column 1: Brand Info & Address */}
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center space-x-3">
-            <div className="h-20 w-auto group-hover:scale-105 transition-transform duration-300">
+            <div className="h-10 w-auto">
               <img
                 src="https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/IMG_3161.PNG"
                 alt="Tisfy Shop Logo"
-                className="h-full w-auto object-contain"
+                className="h-full w-auto object-contain grayscale"
               />
             </div>
           </div>
-          <p className="text-xs text-[#141414]/70 leading-relaxed pr-4">
+          <p className="text-xs text-gray-500 leading-relaxed pr-4">
             Tisfy Shop is India's premier online marketplace for authentic professional salon products, haircare, skincare, makeup, and high-performance beauty appliances.
           </p>
 
-          <div className="space-y-2 text-xs text-[#141414]/80 pt-2">
+          <div className="space-y-2 text-xs text-gray-600 pt-2">
             <div className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-gray-400" />
               <span>
-                301 R.K Plaza, Basement Shop B-1, Old Tharagupet, Bengaluru – 560053, Karnataka, India
+                301 R.K Plaza, Basement Shop B-1, Old Tharagupet, Bengaluru – 560053
               </span>
             </div>
             <div className="flex items-center gap-2.5">
-              <Phone className="w-4 h-4 text-[#C5A059] shrink-0" />
-              <span>Phone / WhatsApp Concierge: +91 6363250118</span>
+              <Phone className="w-4 h-4 shrink-0 text-gray-400" />
+              <span>+91 6363250118</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-[#C5A059] shrink-0" />
-              <span>Email: info@tisfyshop.com</span>
+              <Mail className="w-4 h-4 shrink-0 text-gray-400" />
+              <span>info@tisfyshop.com</span>
             </div>
           </div>
 
-          {/* WhatsApp Direct CTA */}
           <div className="pt-2">
             <a
-              href="https://wa.me/916363250118?text=Hello%20TISFY%20SHOP%2C%20I%20would%20like%20to%20place%20an%20order"
+              href="https://wa.me/916363250118"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#141414] hover:bg-black text-white rounded-full text-xs font-semibold tracking-wider uppercase transition-all shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded text-xs font-bold transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-[#C5A059]" /> Connect on WhatsApp
+              <MessageSquare className="w-3.5 h-3.5" /> WhatsApp Support
             </a>
           </div>
         </div>
 
         {/* Column 2: Categories */}
         <div>
-          <h4 className="text-[#141414] font-serif font-bold text-xs mb-4 uppercase tracking-[0.15em]">
-            Collections
+          <h4 className="font-bold text-[10px] mb-4 uppercase tracking-widest text-gray-900">
+            Shop
           </h4>
-          <ul className="space-y-2 text-xs text-[#141414]/70">
+          <ul className="space-y-2 text-xs text-gray-500">
             <li>
-              <button onClick={() => handleCatClick("haircare")} className="hover:text-[#C5A059] transition-colors">
-                Professional Haircare
+              <button onClick={() => handleCatClick("haircare")} className="hover:text-gray-900 transition-colors">
+                Haircare
               </button>
             </li>
             <li>
-              <button onClick={() => handleCatClick("hair-styling")} className="hover:text-[#C5A059] transition-colors">
-                Hair Treatments & Serums
+              <button onClick={() => handleCatClick("beauty-electronics")} className="hover:text-gray-900 transition-colors">
+                Appliances
               </button>
             </li>
             <li>
-              <button onClick={() => handleCatClick("beauty-electronics")} className="hover:text-[#C5A059] transition-colors">
-                Styling Appliances & Electronics
+              <button onClick={() => handleCatClick("skincare")} className="hover:text-gray-900 transition-colors">
+                Skincare
               </button>
             </li>
             <li>
-              <button onClick={() => handleCatClick("skincare")} className="hover:text-[#C5A059] transition-colors">
-                Dermaceutical Skincare
+              <button onClick={() => handleCatClick("makeup")} className="hover:text-gray-900 transition-colors">
+                Makeup
               </button>
             </li>
             <li>
-              <button onClick={() => handleCatClick("makeup")} className="hover:text-[#C5A059] transition-colors">
-                Luxury Makeup
+              <button onClick={() => handleCatClick("press-on-nails")} className="hover:text-gray-900 transition-colors">
+                Nails
               </button>
             </li>
             <li>
-              <button onClick={() => handleCatClick("press-on-nails")} className="hover:text-[#C5A059] transition-colors">
-                Luxe Press-On Nails
-              </button>
-            </li>
-            <li>
-              <button onClick={() => handleCatClick("salon-essentials")} className="hover:text-[#C5A059] transition-colors">
-                Salon Backbar Essentials
+              <button onClick={() => handleCatClick("salon-essentials")} className="hover:text-gray-900 transition-colors">
+                Essentials
               </button>
             </li>
           </ul>
         </div>
 
-        {/* Column 3: Interactive Portals */}
+        {/* Column 3: Information */}
         <div>
-          <h4 className="text-[#141414] font-serif font-bold text-xs mb-4 uppercase tracking-[0.15em]">
-            Pro Tools
+          <h4 className="font-bold text-[10px] mb-4 uppercase tracking-widest text-gray-900">
+            Information
           </h4>
-          <ul className="space-y-2 text-xs text-[#141414]/70">
+          <ul className="space-y-2 text-xs text-gray-500">
             <li>
-              <button onClick={() => handleNavClick("ai-routine")} className="hover:text-[#C5A059] transition-colors flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-[#C5A059]" /> AI Routine Finder
+              <button onClick={() => handleNavClick("about")} className="hover:text-gray-900 transition-colors">
+                About Us
               </button>
             </li>
             <li>
-              <button onClick={() => handleNavClick("quiz")} className="hover:text-[#C5A059] transition-colors">
-                Hair & Skin Diagnosis
+              <button onClick={() => handleNavClick("contact")} className="hover:text-gray-900 transition-colors">
+                Contact
               </button>
             </li>
             <li>
-              <button onClick={() => handleNavClick("salon-pro")} className="hover:text-[#C5A059] transition-colors flex items-center gap-1">
-                <Scissors className="w-3 h-3 text-[#C5A059]" /> Salon Pro Wholesale
+              <button className="hover:text-gray-900 transition-colors">
+                Shipping Policy
               </button>
             </li>
             <li>
-              <button onClick={() => handleNavClick("authenticity")} className="hover:text-[#C5A059] transition-colors">
-                Batch Code Verification
+              <button className="hover:text-gray-900 transition-colors">
+                Returns & Exchanges
               </button>
             </li>
             <li>
-              <button onClick={() => handleNavClick("ingredients")} className="hover:text-[#C5A059] transition-colors">
-                Active Ingredients Library
+              <button className="hover:text-gray-900 transition-colors">
+                Privacy Policy
               </button>
             </li>
             <li>
-              <button onClick={() => handleNavClick("journal")} className="hover:text-[#C5A059] transition-colors">
-                Beauty Journal & Trends
+              <button className="hover:text-gray-900 transition-colors">
+                Terms of Service
               </button>
             </li>
           </ul>
         </div>
 
-        {/* Column 4: Quick Enquiries & Forms */}
+        {/* Column 4: Newsletter */}
         <div>
-          <h4 className="text-[#141414] font-serif font-bold text-xs mb-4 uppercase tracking-[0.15em]">
-            Enquiries
+          <h4 className="font-bold text-[10px] mb-4 uppercase tracking-widest text-gray-900">
+            Newsletter
           </h4>
-          <ul className="space-y-2 text-xs text-[#141414]/70">
-            <li>
-              <button onClick={() => handleNavClick("forms")} className="hover:text-[#C5A059] transition-colors">
-                Wholesale & Bulk Orders
-              </button>
-            </li>
-            <li>
-              <button onClick={() => handleNavClick("forms")} className="hover:text-[#C5A059] transition-colors">
-                Become a Partner
-              </button>
-            </li>
-            <li>
-              <button onClick={() => handleNavClick("forms")} className="hover:text-[#C5A059] transition-colors">
-                Salon Equipment Request
-              </button>
-            </li>
-            <li>
-              <button onClick={() => handleNavClick("forms")} className="hover:text-[#C5A059] transition-colors">
-                Return & Exchange Request
-              </button>
-            </li>
-            <li>
-              <button onClick={() => handleNavClick("contact")} className="hover:text-[#C5A059] transition-colors">
-                Contact Customer Care
-              </button>
-            </li>
-            <li>
-              <button onClick={() => handleNavClick("orders")} className="hover:text-[#C5A059] transition-colors">
-                My Orders & Receipts
-              </button>
-            </li>
-          </ul>
+          <p className="text-xs text-gray-500 mb-4">
+            Subscribe to receive updates, access to exclusive deals, and more.
+          </p>
+          <div className="flex">
+            <input
+              type="email"
+              placeholder="Email address"
+              className="w-full px-3 py-2 border border-gray-300 rounded-l text-xs focus:outline-none focus:border-gray-900"
+            />
+            <button className="px-4 py-2 bg-gray-900 text-white rounded-r text-xs font-bold hover:bg-black transition-colors">
+              Subscribe
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Bottom Legal & Mandatory Developer Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-black/5 flex flex-col md:flex-row justify-between items-center text-xs text-[#141414]/60 gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center text-[10px] text-gray-400 gap-4">
         <div>
-          <p>© {new Date().getFullYear()} Tisfy Shop. All rights reserved. 100% Authentic Salon Beauty Marketplace.</p>
-          <p className="text-[10px] text-[#141414]/40 mt-0.5">
-            Registered Address: 301 R.K Plaza, Basement Shop B-1, Old Tharagupet, Bengaluru – 560053
-          </p>
+          <p>© {new Date().getFullYear()} Tisfy Shop. All rights reserved.</p>
         </div>
 
         {/* MANDATORY DEVELOPER CREDIT */}
-        <div className="flex items-center space-x-3 text-[11px]">
-          <div className="flex items-center space-x-2">
-            <div className="w-1.5 h-1.5 bg-[#C5A059] rounded-full"></div>
-            <span className="text-[10px] tracking-widest text-[#141414]/50 uppercase">Tisfy x NextureX</span>
-          </div>
+        <div className="flex items-center space-x-2">
+          <span>Tisfy x NextureX</span>
+          <span>|</span>
           <a
             href="https://nexturex.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[11px] font-medium text-[#141414]/60 hover:text-[#141414] transition-colors"
+            className="hover:text-gray-900 transition-colors"
           >
-            Developed by <span className="font-black text-[#141414]">NextureX</span>
+            Developed by <span className="font-bold">NextureX</span>
           </a>
         </div>
       </div>

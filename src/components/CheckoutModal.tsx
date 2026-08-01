@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { X, Phone, MessageSquare, ShieldCheck, CheckCircle2, Building2, UserCheck } from "lucide-react";
+import { X, MessageSquare, ShieldCheck, CheckCircle2, Building2, UserCheck } from "lucide-react";
 import { CartItem, CustomerDetails } from "../types";
 
 interface CheckoutModalProps {
@@ -118,31 +118,31 @@ Thank you for ordering with TISFY SHOP!`;
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-stone-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto font-sans">
-      <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-stone-200 relative animate-in zoom-in-95 duration-200 p-6 sm:p-8">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto font-sans">
+      <div className="bg-white rounded max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative animate-in zoom-in-95 duration-200 p-6 sm:p-8">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-full transition-colors"
+          className="absolute top-4 right-4 p-2 bg-gray-50 hover:bg-gray-100 text-gray-400 hover:text-gray-900 rounded transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
         {orderPlaced ? (
-          <div className="text-center py-8 space-y-4">
-            <div className="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-10 h-10" />
+          <div className="text-center py-12 space-y-4">
+            <div className="w-16 h-16 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h2 className="font-serif text-2xl font-bold text-stone-900">
-              Order Dispatched to WhatsApp!
+            <h2 className="text-xl font-bold text-gray-900">
+              Order Ready for WhatsApp
             </h2>
-            <p className="text-xs text-stone-600 max-w-md mx-auto leading-relaxed">
-              Your order payload has been formatted and opened on WhatsApp directed to{" "}
-              <strong className="text-stone-900">6363250118</strong>. Please click "SEND" inside WhatsApp to finalize dispatch with our team.
+            <p className="text-xs text-gray-500 max-w-sm mx-auto leading-relaxed">
+              Your order details have been formatted and opened on WhatsApp directed to{" "}
+              <strong className="text-gray-900">6363250118</strong>. Please click "SEND" to finalize your purchase.
             </p>
-            <div className="pt-4 flex justify-center gap-3">
+            <div className="pt-6">
               <button
                 onClick={onClose}
-                className="px-6 py-2.5 bg-stone-900 text-white font-semibold text-xs rounded-xl hover:bg-stone-800 transition-colors"
+                className="px-8 py-3 bg-gray-900 text-white font-bold text-xs uppercase tracking-wider rounded hover:bg-black transition-colors"
               >
                 Return to Shop
               </button>
@@ -150,15 +150,15 @@ Thank you for ordering with TISFY SHOP!`;
           </div>
         ) : (
           <div>
-            <div className="pb-4 mb-6 border-b border-stone-200">
-              <div className="flex items-center gap-2 text-amber-800 text-xs font-bold uppercase tracking-wider">
-                <ShieldCheck className="w-4 h-4" /> Seamless WhatsApp Checkout
+            <div className="pb-6 mb-6 border-b border-gray-100">
+              <div className="flex items-center gap-2 text-green-700 text-[10px] font-bold uppercase tracking-widest mb-2">
+                <ShieldCheck className="w-4 h-4" /> Secure WhatsApp Checkout
               </div>
-              <h2 className="font-serif text-2xl font-bold text-stone-900 mt-1">
-                Customer & Shipping Details
+              <h2 className="text-xl font-bold text-gray-900">
+                Shipping Information
               </h2>
-              <p className="text-xs text-stone-500 mt-0.5">
-                No payment gateway required. All order details prefilled for direct WhatsApp delivery to 6363250118.
+              <p className="text-xs text-gray-500 mt-1">
+                Enter your details to generate your WhatsApp order payload.
               </p>
             </div>
 
@@ -168,73 +168,72 @@ Thank you for ordering with TISFY SHOP!`;
                 <button
                   type="button"
                   onClick={() => setForm({ ...form, customerType: "retail" })}
-                  className={`p-3 rounded-xl border text-left flex items-center gap-2 font-semibold transition-all ${
+                  className={`p-4 rounded border text-left flex items-center gap-3 transition-colors ${
                     form.customerType === "retail"
-                      ? "border-amber-800 bg-amber-50 text-amber-950"
-                      : "border-stone-200 text-stone-600 hover:border-stone-300"
+                      ? "border-gray-900 bg-gray-50"
+                      : "border-gray-200 text-gray-600 hover:border-gray-300"
                   }`}
                 >
-                  <UserCheck className="w-4 h-4 text-amber-700" />
+                  <UserCheck className={`w-5 h-5 ${form.customerType === "retail" ? "text-gray-900" : "text-gray-400"}`} />
                   <div>
-                    <p className="text-xs font-bold">Personal / Retail</p>
-                    <p className="text-[10px] text-stone-500 font-normal">Home salon care</p>
+                    <p className={`font-bold ${form.customerType === "retail" ? "text-gray-900" : "text-gray-600"}`}>Personal</p>
+                    <p className="text-[10px] text-gray-500 mt-0.5">Home use</p>
                   </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setForm({ ...form, customerType: "salon_pro" })}
-                  className={`p-3 rounded-xl border text-left flex items-center gap-2 font-semibold transition-all ${
+                  className={`p-4 rounded border text-left flex items-center gap-3 transition-colors ${
                     form.customerType === "salon_pro"
-                      ? "border-amber-800 bg-amber-50 text-amber-950"
-                      : "border-stone-200 text-stone-600 hover:border-stone-300"
+                      ? "border-gray-900 bg-gray-50"
+                      : "border-gray-200 text-gray-600 hover:border-gray-300"
                   }`}
                 >
-                  <Building2 className="w-4 h-4 text-amber-700" />
+                  <Building2 className={`w-5 h-5 ${form.customerType === "salon_pro" ? "text-gray-900" : "text-gray-400"}`} />
                   <div>
-                    <p className="text-xs font-bold">Salon Pro / Wholesale</p>
-                    <p className="text-[10px] text-stone-500 font-normal">GST Invoice & Bulk</p>
+                    <p className={`font-bold ${form.customerType === "salon_pro" ? "text-gray-900" : "text-gray-600"}`}>Salon Pro</p>
+                    <p className="text-[10px] text-gray-500 mt-0.5">Wholesale</p>
                   </div>
                 </button>
               </div>
 
               {/* Salon Details if Salon Pro */}
               {form.customerType === "salon_pro" && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-stone-50 rounded-xl border border-stone-200">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-gray-50 rounded border border-gray-100">
                   <div>
-                    <label className="block text-stone-700 font-semibold mb-1">
-                      Salon / Studio Name
+                    <label className="block text-gray-700 font-bold mb-1">
+                      Salon Name <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
                       name="salonName"
+                      required
                       value={form.salonName}
                       onChange={handleInputChange}
-                      placeholder="e.g. Studio Velvet Salon"
-                      className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
+                      className="w-full px-3 py-2 bg-white border border-gray-200 rounded focus:outline-none focus:border-gray-900"
                     />
                   </div>
                   <div>
-                    <label className="block text-stone-700 font-semibold mb-1">
-                      GSTIN (Optional for tax credit)
+                    <label className="block text-gray-700 font-bold mb-1">
+                      GSTIN <span className="text-gray-400 font-normal">(Optional)</span>
                     </label>
                     <input
                       type="text"
                       name="gstNumber"
                       value={form.gstNumber}
                       onChange={handleInputChange}
-                      placeholder="e.g. 29ABCDE1234F1ZH"
-                      className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
+                      className="w-full px-3 py-2 bg-white border border-gray-200 rounded focus:outline-none focus:border-gray-900 uppercase"
                     />
                   </div>
                 </div>
               )}
 
               {/* Personal Details */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-stone-700 font-semibold mb-1">
-                    Full Name <span className="text-rose-500">*</span>
+                  <label className="block text-gray-700 font-bold mb-1">
+                    Full Name <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
@@ -242,14 +241,13 @@ Thank you for ordering with TISFY SHOP!`;
                     required
                     value={form.name}
                     onChange={handleInputChange}
-                    placeholder="e.g. Priya Sharma"
-                    className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    className="w-full px-3 py-2 border border-gray-200 rounded focus:outline-none focus:border-gray-900"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-stone-700 font-semibold mb-1">
-                    Phone / WhatsApp Number <span className="text-rose-500">*</span>
+                  <label className="block text-gray-700 font-bold mb-1">
+                    Phone / WhatsApp <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="tel"
@@ -257,30 +255,28 @@ Thank you for ordering with TISFY SHOP!`;
                     required
                     value={form.phone}
                     onChange={handleInputChange}
-                    placeholder="e.g. 9876543210"
-                    className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    className="w-full px-3 py-2 border border-gray-200 rounded focus:outline-none focus:border-gray-900"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-stone-700 font-semibold mb-1">
-                  Email Address
+                <label className="block text-gray-700 font-bold mb-1">
+                  Email <span className="text-gray-400 font-normal">(Optional)</span>
                 </label>
                 <input
                   type="email"
                   name="email"
                   value={form.email}
                   onChange={handleInputChange}
-                  placeholder="e.g. priya@example.com"
-                  className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
+                  className="w-full px-3 py-2 border border-gray-200 rounded focus:outline-none focus:border-gray-900"
                 />
               </div>
 
               {/* Address */}
               <div>
-                <label className="block text-stone-700 font-semibold mb-1">
-                  Complete Shipping Address <span className="text-rose-500">*</span>
+                <label className="block text-gray-700 font-bold mb-1">
+                  Shipping Address <span className="text-red-500">*</span>
                 </label>
                 <textarea
                   name="address"
@@ -288,80 +284,71 @@ Thank you for ordering with TISFY SHOP!`;
                   rows={2}
                   value={form.address}
                   onChange={handleInputChange}
-                  placeholder="Flat No, House Name, Street, Landmark"
-                  className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
+                  className="w-full px-3 py-2 border border-gray-200 rounded focus:outline-none focus:border-gray-900 resize-none"
                 ></textarea>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-stone-700 font-semibold mb-1">City</label>
+                  <label className="block text-gray-700 font-bold mb-1">City <span className="text-red-500">*</span></label>
                   <input
                     type="text"
                     name="city"
+                    required
                     value={form.city}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg focus:outline-none"
+                    className="w-full px-3 py-2 border border-gray-200 rounded focus:outline-none focus:border-gray-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-stone-700 font-semibold mb-1">State</label>
+                  <label className="block text-gray-700 font-bold mb-1">State <span className="text-red-500">*</span></label>
                   <input
                     type="text"
                     name="state"
+                    required
                     value={form.state}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg focus:outline-none"
+                    className="w-full px-3 py-2 border border-gray-200 rounded focus:outline-none focus:border-gray-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-stone-700 font-semibold mb-1">PIN Code</label>
+                  <label className="block text-gray-700 font-bold mb-1">PIN <span className="text-red-500">*</span></label>
                   <input
                     type="text"
                     name="pincode"
+                    required
                     value={form.pincode}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg focus:outline-none"
+                    className="w-full px-3 py-2 border border-gray-200 rounded focus:outline-none focus:border-gray-900"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-stone-700 font-semibold mb-1">
-                  Order Notes / Special Delivery Instructions
+                <label className="block text-gray-700 font-bold mb-1">
+                  Order Notes <span className="text-gray-400 font-normal">(Optional)</span>
                 </label>
                 <input
                   type="text"
                   name="orderNotes"
                   value={form.orderNotes}
                   onChange={handleInputChange}
-                  placeholder="e.g. Call before delivery, fragility warning"
-                  className="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg focus:outline-none"
+                  className="w-full px-3 py-2 border border-gray-200 rounded focus:outline-none focus:border-gray-900"
                 />
               </div>
 
-              {/* Order Total Overview */}
-              <div className="p-3 bg-amber-50 rounded-xl border border-amber-200/80 flex justify-between items-center text-xs">
-                <div>
-                  <span className="text-amber-900 font-bold block">
-                    Order Total: ₹{grandTotal.toLocaleString("en-IN")} ({items.length} items)
-                  </span>
-                  <span className="text-[10px] text-amber-800">
-                    Includes taxes & {shippingFee === 0 ? "Free Shipping" : "₹99 Delivery"}
-                  </span>
-                </div>
-                <span className="text-[10px] bg-emerald-700 text-white font-bold px-2 py-1 rounded">
-                  WhatsApp Direct
-                </span>
+              <div className="pt-6">
+                <button
+                  type="submit"
+                  className="w-full py-4 bg-green-500 hover:bg-green-600 text-white font-bold text-sm uppercase tracking-widest rounded flex items-center justify-center gap-2 transition-colors"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  Proceed via WhatsApp
+                </button>
+                <p className="text-[10px] text-gray-500 text-center mt-3 uppercase tracking-wider">
+                  Total: ₹{grandTotal.toLocaleString("en-IN")} • {items.length} Items
+                </p>
               </div>
-
-              <button
-                type="submit"
-                className="w-full py-4 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm uppercase tracking-wider rounded-2xl shadow-xl flex items-center justify-center gap-2 transition-all mt-4"
-              >
-                <MessageSquare className="w-5 h-5" />
-                Submit & Open WhatsApp Message (6363250118)
-              </button>
             </form>
           </div>
         )}

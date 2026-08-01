@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Product, ProductCategory } from "../../types";
 import { ProductCard } from "../ProductCard";
-import { Search, Filter, SlidersHorizontal, Grid, List } from "lucide-react";
+import { Search } from "lucide-react";
 
 interface ShopPageProps {
   products: Product[];
@@ -13,8 +13,8 @@ interface ShopPageProps {
   onAddToCart: (product: Product) => void;
   onToggleWishlist: (product: Product) => void;
   wishlistIds: string[];
-  onToggleCompare: (product: Product) => void;
-  comparedIds: string[];
+  onToggleCompare?: (product: Product) => void;
+  comparedIds?: string[];
 }
 
 export const ShopPage: React.FC<ShopPageProps> = ({
@@ -27,21 +27,18 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   onAddToCart,
   onToggleWishlist,
   wishlistIds,
-  onToggleCompare,
-  comparedIds,
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<"featured" | "price-asc" | "price-desc" | "rating">("featured");
-  const [salonOnly, setSalonOnly] = useState(false);
 
   const categories: { id: ProductCategory | "all"; name: string }[] = [
     { id: "all", name: "All Categories" },
-    { id: "haircare", name: "Professional Haircare" },
-    { id: "beauty-electronics", name: "Beauty Electronics" },
-    { id: "skincare", name: "Dermaceutical Skincare" },
-    { id: "makeup", name: "Luxury Makeup" },
-    { id: "press-on-nails", name: "Press-On Nails" },
-    { id: "salon-essentials", name: "Salon Essentials" },
+    { id: "haircare", name: "Haircare" },
+    { id: "beauty-electronics", name: "Appliances" },
+    { id: "skincare", name: "Skincare" },
+    { id: "makeup", name: "Makeup" },
+    { id: "press-on-nails", name: "Nails" },
+    { id: "salon-essentials", name: "Essentials" },
   ];
 
   const brandsList = ["all", "Olaplex", "Dyson", "L'Oréal Professionnel", "Wella", "Moroccanoil", "Cetaphil", "O3+", "MAC", "Ikonic", "Wahl", "Plum"];
@@ -50,7 +47,6 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   const filtered = products.filter((p) => {
     if (selectedCategory !== "all" && p.category !== selectedCategory) return false;
     if (selectedBrand !== "all" && p.brand !== selectedBrand) return false;
-    if (salonOnly && !p.isSalonExclusive) return false;
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       return (
@@ -71,133 +67,110 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   });
 
   return (
-    <div className="py-10 bg-white font-sans min-h-screen">
+    <div className="py-8 bg-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Page Title */}
-        <div className="pb-8 mb-8 border-b border-stone-200">
-          <span className="text-xs uppercase font-bold tracking-widest text-amber-800 block">
-            Verified Professional Marketplace
-          </span>
-          <h1 className="font-serif text-3xl sm:text-5xl font-bold text-stone-900 mt-1">
-            Browse Authentic Salon Products
+        
+        {/* Page Header */}
+        <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-100 pb-4">
+          <h1 className="text-2xl font-bold text-gray-900 uppercase tracking-wide">
+            {selectedCategory === "all" ? "All Products" : categories.find(c => c.id === selectedCategory)?.name}
           </h1>
-          <p className="text-xs sm:text-sm text-stone-500 mt-2 max-w-2xl">
-            Filter through 100% verified haircare, skincare, styling appliances & backbar essentials.
-          </p>
+          
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-gray-500 font-medium whitespace-nowrap">
+              {sorted.length} Products
+            </span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as any)}
+              className="px-3 py-1.5 bg-gray-50 border border-gray-200 rounded text-xs font-semibold text-gray-700 focus:outline-none focus:ring-1 focus:ring-gray-400"
+            >
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Sidebar Filters */}
-          <div className="lg:col-span-3 space-y-6 bg-stone-50 p-6 rounded-3xl border border-stone-200/90">
+        <div className="flex flex-col lg:flex-row gap-8 items-start">
+          
+          {/* Left Sidebar Filters */}
+          <div className="w-full lg:w-56 flex-shrink-0 space-y-8">
+            {/* Search */}
+            <div className="relative">
+              <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Search..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-3 py-2 bg-gray-50 border border-gray-200 rounded text-xs focus:outline-none focus:ring-1 focus:ring-gray-400"
+              />
+            </div>
+
+            {/* Categories */}
             <div>
-              <h3 className="font-serif font-bold text-sm text-stone-900 uppercase tracking-wider mb-3">
+              <h3 className="font-bold text-xs text-gray-900 uppercase tracking-wider mb-3">
                 Categories
               </h3>
-              <div className="space-y-1.5 text-xs">
+              <ul className="space-y-1.5 text-xs">
                 {categories.map((cat) => (
-                  <button
-                    key={cat.id}
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={`w-full text-left px-3 py-2 rounded-xl transition-all font-medium ${
-                      selectedCategory === cat.id
-                        ? "bg-stone-900 text-white font-bold shadow-xs"
-                        : "text-stone-700 hover:bg-stone-200/80"
-                    }`}
-                  >
-                    {cat.name}
-                  </button>
+                  <li key={cat.id}>
+                    <button
+                      onClick={() => setSelectedCategory(cat.id)}
+                      className={`w-full text-left py-1 hover:text-blue-600 transition-colors ${
+                        selectedCategory === cat.id ? "font-bold text-gray-900" : "text-gray-600"
+                      }`}
+                    >
+                      {cat.name}
+                    </button>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            <div className="border-t border-stone-200 pt-6">
-              <h3 className="font-serif font-bold text-sm text-stone-900 uppercase tracking-wider mb-3">
-                Brand
+            {/* Brands */}
+            <div>
+              <h3 className="font-bold text-xs text-gray-900 uppercase tracking-wider mb-3">
+                Brands
               </h3>
-              <div className="space-y-1 text-xs max-h-48 overflow-y-auto pr-1">
+              <ul className="space-y-1.5 text-xs max-h-64 overflow-y-auto pr-2 scrollbar-thin">
                 {brandsList.map((b) => (
-                  <button
-                    key={b}
-                    onClick={() => setSelectedBrand(b)}
-                    className={`w-full text-left px-3 py-1.5 rounded-lg transition-all font-medium capitalize ${
-                      selectedBrand === b
-                        ? "bg-amber-100 text-amber-950 font-bold"
-                        : "text-stone-600 hover:text-stone-900"
-                    }`}
-                  >
-                    {b === "all" ? "All Brands" : b}
-                  </button>
+                  <li key={b}>
+                    <button
+                      onClick={() => setSelectedBrand(b)}
+                      className={`w-full text-left py-1 hover:text-blue-600 transition-colors ${
+                        selectedBrand === b ? "font-bold text-gray-900" : "text-gray-600"
+                      }`}
+                    >
+                      {b === "all" ? "All Brands" : b}
+                    </button>
+                  </li>
                 ))}
-              </div>
-            </div>
-
-            <div className="border-t border-stone-200 pt-6">
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-stone-800">
-                <input
-                  type="checkbox"
-                  checked={salonOnly}
-                  onChange={(e) => setSalonOnly(e.target.checked)}
-                  className="rounded text-amber-600 focus:ring-amber-500 w-4 h-4"
-                />
-                <span>Salon Exclusive Items Only</span>
-              </label>
+              </ul>
             </div>
           </div>
 
-          {/* Right Column: Search Bar & Product Grid */}
-          <div className="lg:col-span-9 space-y-6">
-            {/* Top Bar Controls */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-stone-50 rounded-2xl border border-stone-200">
-              <div className="relative w-full sm:w-72">
-                <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Filter products..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 bg-white border border-stone-300 rounded-xl text-xs focus:outline-none"
-                />
-              </div>
-
-              <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-                <span className="text-xs text-stone-500 font-medium">
-                  Showing {sorted.length} items
-                </span>
-
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as any)}
-                  className="px-3 py-2 bg-white border border-stone-300 rounded-xl text-xs font-semibold text-stone-800 focus:outline-none"
-                >
-                  <option value="featured">Featured Order</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                  <option value="rating">Highest Rated</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Product Cards Grid */}
+          {/* Right Product Grid */}
+          <div className="flex-1 w-full">
             {sorted.length === 0 ? (
-              <div className="text-center py-16 bg-stone-50 rounded-3xl border border-stone-200 space-y-3">
-                <p className="font-serif font-bold text-stone-800 text-lg">No Matching Products</p>
-                <p className="text-xs text-stone-500 max-w-sm mx-auto">
-                  Try clearing your active filters or searching for different keywords like "Olaplex" or "Shampoo".
-                </p>
+              <div className="text-center py-20 bg-gray-50 rounded-lg border border-gray-100">
+                <p className="font-bold text-gray-900 text-lg mb-2">No Products Found</p>
+                <p className="text-sm text-gray-500 mb-6">Try adjusting your filters or search terms.</p>
                 <button
                   onClick={() => {
                     setSelectedCategory("all");
                     setSelectedBrand("all");
                     setSearchQuery("");
-                    setSalonOnly(false);
                   }}
-                  className="px-4 py-2 bg-[#C5A059] text-[#141414] font-bold text-xs rounded-xl hover:bg-[#B38F48]"
+                  className="px-6 py-2 bg-gray-900 text-white font-bold text-xs uppercase tracking-wider rounded hover:bg-black transition-colors"
                 >
-                  Clear All Filters
+                  Clear Filters
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
                 {sorted.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -206,13 +179,12 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                     onAddToCart={onAddToCart}
                     onToggleWishlist={onToggleWishlist}
                     isWishlisted={wishlistIds.includes(product.id)}
-                    onToggleCompare={onToggleCompare}
-                    isCompared={comparedIds.includes(product.id)}
                   />
                 ))}
               </div>
             )}
           </div>
+          
         </div>
       </div>
     </div>

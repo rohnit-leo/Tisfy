@@ -25,6 +25,8 @@ import { BrandsShowcase } from "./components/sections/BrandsShowcase";
 import { BeautyJournal } from "./components/sections/BeautyJournal";
 import { InteractiveFormsSection } from "./components/sections/InteractiveFormsSection";
 import { SEOContainer } from "./components/sections/SEOContainer";
+import { ProductSlider } from "./components/sections/ProductSlider";
+import { HorizontalBanner, TwoColumnBanners, BannerCarousel } from "./components/sections/BannerBlocks";
 
 // Full Pages
 import { ShopPage } from "./components/pages/ShopPage";
@@ -172,57 +174,81 @@ export function App() {
         setActiveView={setActiveView}
         cartCount={cartItems.reduce((sum, item) => sum + item.quantity, 0)}
         wishlistCount={wishlistIds.length}
-        compareCount={comparedIds.length}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenWishlist={() => setIsWishlistOpen(true)}
-        onOpenCompare={() => setIsCompareModalOpen(true)}
         onOpenSearch={() => setIsSearchModalOpen(true)}
+        onOpenComparison={() => setIsCompareModalOpen(true)}
+        selectedCategory={selectedCategory as ProductCategory}
+        setSelectedCategory={(cat) => setSelectedCategory(cat as any)}
       />
 
       {/* Main Content Area Routing */}
       <main className="flex-1">
         {activeView === "home" && (
           <>
+            <TwoColumnBanners images={[
+              "https://dmqvyrsbaszmina8.public.blob.vercel-storage.com/WhatsApp%20Image%202026-07-31%20at%2011.52.38%20PM%20%281%29.jpeg",
+              "https://dmqvyrsbaszmina8.public.blob.vercel-storage.com/WhatsApp%20Image%202026-07-31%20at%2011.58.59%20PM%20%281%29.jpeg"
+            ]} />
             <HeroBanner setActiveView={setActiveView} />
             <CategoryGrid
               setActiveView={setActiveView}
               setSelectedCategory={(cat) => setSelectedCategory(cat as any)}
             />
+            <BannerCarousel images={[
+              "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.15%20PM%20%281%29.jpeg",
+              "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.15%20PM.jpeg"
+            ]} />
+            
+            <TwoColumnBanners images={[
+              "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.16%20PM%20%281%29.jpeg",
+              "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.16%20PM%20%282%29.jpeg",
+              "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.16%20PM.jpeg",
+              "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.17%20PM.jpeg"
+            ]} />
+
+            <HorizontalBanner imageUrl="https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.14%20PM%20%281%29.jpeg" />
+            
+            <HorizontalBanner imageUrl="https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.14%20PM.jpeg" />
+            
+            <ProductSlider
+              title="Combo Offer"
+              subtitle="Value packs and special combos."
+              products={sampleProducts.slice(0, 8)}
+              onQuickView={(p) => setQuickViewProduct(p)}
+              onAddToCart={(p) => handleAddToCart(p)}
+              onToggleWishlist={handleToggleWishlist}
+              wishlistIds={wishlistIds}
+            />
+
+            <HorizontalBanner imageUrl="https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.52.38%20PM.jpeg" />
+            
             <FeaturedCollections
               products={sampleProducts}
               onQuickView={(p) => setQuickViewProduct(p)}
               onAddToCart={(p) => handleAddToCart(p)}
               onToggleWishlist={handleToggleWishlist}
               wishlistIds={wishlistIds}
-              onToggleCompare={handleToggleCompare}
-              comparedIds={comparedIds}
               onViewAll={() => {
                 setActiveView("shop");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             />
-            <AIRoutineBuilder
-              products={sampleProducts}
-              onSelectProduct={(p) => setQuickViewProduct(p)}
-            />
-            <HairSkinQuiz
-              products={sampleProducts}
-              onSelectProduct={(p) => setQuickViewProduct(p)}
+            
+            <ProductSlider
+              title="New Arrivals"
+              subtitle="Discover our latest professional beauty products."
+              products={sampleProducts.slice(8, 16)}
+              onQuickView={(p) => setQuickViewProduct(p)}
               onAddToCart={(p) => handleAddToCart(p)}
+              onToggleWishlist={handleToggleWishlist}
+              wishlistIds={wishlistIds}
             />
-            <BeforeAfterShowcase />
-            <IngredientExplorer />
-            <AuthenticityVerification />
-            <SalonProHub />
+            
             <BrandsShowcase
               setActiveView={setActiveView}
               onSelectBrand={(b) => setSelectedBrand(b)}
             />
-            <BeautyJournal
-              setActiveView={setActiveView}
-              onSelectArticle={() => setActiveView("journal")}
-            />
-            <InteractiveFormsSection />
           </>
         )}
 

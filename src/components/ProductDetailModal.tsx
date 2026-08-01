@@ -5,11 +5,7 @@ import {
   ShieldCheck,
   ShoppingBag,
   Heart,
-  CheckCircle2,
-  Sparkles,
   MessageSquare,
-  Truck,
-  RotateCcw
 } from "lucide-react";
 import { Product, ProductVariant } from "../types";
 
@@ -45,20 +41,20 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const currentOriginalPrice = selectedVariant ? selectedVariant.originalPrice : product.originalPrice;
 
   return (
-    <div className="fixed inset-0 z-50 bg-stone-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto font-sans">
-      <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 relative animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+      <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-in zoom-in-95 duration-200">
         {/* Close Modal Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 p-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-full transition-colors"
+          className="absolute top-4 right-4 z-20 p-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full transition-colors"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-2 p-6 sm:p-8 gap-8">
-          {/* Left Column: Image Gallery & Before/After */}
+          {/* Left Column: Image Gallery */}
           <div className="space-y-4">
-            <div className="aspect-square bg-stone-50 rounded-2xl overflow-hidden border border-stone-200/80">
+            <div className="aspect-square bg-gray-50 rounded-lg overflow-hidden border border-gray-100">
               <img
                 src={selectedImage}
                 alt={product.name}
@@ -71,8 +67,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <div className="flex gap-2 overflow-x-auto pb-1">
                 <button
                   onClick={() => setSelectedImage(product.image)}
-                  className={`w-16 h-16 rounded-xl overflow-hidden border-2 shrink-0 ${
-                    selectedImage === product.image ? "border-amber-600" : "border-stone-200"
+                  className={`w-16 h-16 rounded-md overflow-hidden border-2 shrink-0 ${
+                    selectedImage === product.image ? "border-gray-900" : "border-transparent"
                   }`}
                 >
                   <img src={product.image} alt="" className="w-full h-full object-cover" />
@@ -81,8 +77,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   <button
                     key={idx}
                     onClick={() => setSelectedImage(img)}
-                    className={`w-16 h-16 rounded-xl overflow-hidden border-2 shrink-0 ${
-                      selectedImage === img ? "border-amber-600" : "border-stone-200"
+                    className={`w-16 h-16 rounded-md overflow-hidden border-2 shrink-0 ${
+                      selectedImage === img ? "border-gray-900" : "border-transparent"
                     }`}
                   >
                     <img src={img} alt="" className="w-full h-full object-cover" />
@@ -90,93 +86,79 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 ))}
               </div>
             )}
-
-            {/* Authenticity Guarantee Card */}
-            <div className="p-3 bg-amber-50/80 rounded-xl border border-amber-200/80 flex items-center gap-3 text-xs text-amber-950">
-              <ShieldCheck className="w-5 h-5 text-amber-700 shrink-0" />
-              <div>
-                <p className="font-semibold">100% Verified Authentic Stock</p>
-                <p className="text-[11px] text-amber-800">
-                  Imported directly with official manufacturer batch code seal.
-                </p>
-              </div>
-            </div>
           </div>
 
-          {/* Right Column: Product Info & Purchase Form */}
+          {/* Right Column: Product Info */}
           <div className="flex flex-col justify-between space-y-6">
-            <div className="space-y-3">
+            <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs uppercase font-bold tracking-widest text-amber-800 flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5" /> {product.brand}
+                <span className="text-xs uppercase font-bold tracking-widest text-gray-500">
+                  {product.brand}
                 </span>
-                <span className="text-xs bg-emerald-100 text-emerald-800 font-semibold px-2.5 py-0.5 rounded-full">
-                  In Stock ({product.stockCount || 50} units left)
+                <span className="text-[10px] bg-green-100 text-green-800 font-bold px-2 py-0.5 rounded uppercase tracking-wider">
+                  In Stock
                 </span>
               </div>
 
-              <h1 className="font-serif text-2xl font-bold text-stone-900 leading-snug">
+              <h1 className="text-2xl font-bold text-gray-900 leading-tight">
                 {product.name}
               </h1>
 
               {/* Rating */}
               <div className="flex items-center gap-2">
-                <div className="flex text-amber-400">
+                <div className="flex text-yellow-400">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
                 </div>
-                <span className="text-xs font-bold text-stone-800">{product.rating} / 5.0</span>
-                <span className="text-xs text-stone-400">({product.reviewCount} verified reviews)</span>
+                <span className="text-xs font-bold text-gray-900">{product.rating} / 5.0</span>
+                <span className="text-xs text-gray-500">({product.reviewCount} reviews)</span>
               </div>
 
-              {/* Price Display */}
-              <div className="flex items-baseline gap-2 pt-2">
-                <span className="font-serif text-2xl font-bold text-stone-900">
+              {/* Price */}
+              <div className="flex items-baseline gap-2 pt-2 border-t border-gray-100">
+                <span className="text-2xl font-bold text-gray-900">
                   ₹{currentPrice.toLocaleString("en-IN")}
                 </span>
                 {currentOriginalPrice > currentPrice && (
-                  <span className="text-sm text-stone-400 line-through">
+                  <span className="text-sm text-gray-400 line-through">
                     ₹{currentOriginalPrice.toLocaleString("en-IN")}
                   </span>
                 )}
-                <span className="text-xs text-emerald-700 font-semibold">
-                  Save ₹{(currentOriginalPrice - currentPrice).toLocaleString("en-IN")}
-                </span>
               </div>
 
-              {/* Variant Selection if available */}
+              {/* Variants */}
               {product.variants && product.variants.length > 0 && (
                 <div className="pt-2">
-                  <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
-                    Select Size / Variant
+                  <label className="block text-[10px] font-bold text-gray-900 uppercase tracking-wider mb-2">
+                    Size / Variant
                   </label>
                   <div className="flex flex-wrap gap-2">
                     {product.variants.map((v) => (
                       <button
                         key={v.id}
                         onClick={() => setSelectedVariant(v)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+                        className={`px-4 py-2 rounded text-xs font-semibold border transition-all ${
                           selectedVariant?.id === v.id
-                            ? "bg-stone-900 text-white border-stone-900 shadow-sm"
-                            : "bg-white text-stone-700 border-stone-200 hover:border-stone-400"
+                            ? "bg-gray-900 text-white border-gray-900"
+                            : "bg-white text-gray-700 border-gray-300 hover:border-gray-900"
                         }`}
                       >
-                        {v.name} - ₹{v.price}
+                        {v.name}
                       </button>
                     ))}
                   </div>
                 </div>
               )}
 
-              {/* Interactive Tabs */}
-              <div className="border-b border-stone-200 flex gap-4 pt-4 text-xs font-semibold">
+              {/* Tabs */}
+              <div className="border-b border-gray-200 flex gap-6 pt-4 text-[11px] font-bold uppercase tracking-wider">
                 <button
                   onClick={() => setActiveTab("overview")}
                   className={`pb-2 border-b-2 ${
                     activeTab === "overview"
-                      ? "border-amber-800 text-amber-900"
-                      : "border-transparent text-stone-500 hover:text-stone-800"
+                      ? "border-gray-900 text-gray-900"
+                      : "border-transparent text-gray-500 hover:text-gray-900"
                   }`}
                 >
                   Overview
@@ -185,114 +167,69 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   onClick={() => setActiveTab("ingredients")}
                   className={`pb-2 border-b-2 ${
                     activeTab === "ingredients"
-                      ? "border-amber-800 text-amber-900"
-                      : "border-transparent text-stone-500 hover:text-stone-800"
+                      ? "border-gray-900 text-gray-900"
+                      : "border-transparent text-gray-500 hover:text-gray-900"
                   }`}
                 >
-                  Active Ingredients
+                  Ingredients
                 </button>
                 <button
                   onClick={() => setActiveTab("howToUse")}
                   className={`pb-2 border-b-2 ${
                     activeTab === "howToUse"
-                      ? "border-amber-800 text-amber-900"
-                      : "border-transparent text-stone-500 hover:text-stone-800"
+                      ? "border-gray-900 text-gray-900"
+                      : "border-transparent text-gray-500 hover:text-gray-900"
                   }`}
                 >
-                  Salon Protocol
-                </button>
-                <button
-                  onClick={() => setActiveTab("reviews")}
-                  className={`pb-2 border-b-2 ${
-                    activeTab === "reviews"
-                      ? "border-amber-800 text-amber-900"
-                      : "border-transparent text-stone-500 hover:text-stone-800"
-                  }`}
-                >
-                  Reviews
+                  How To Use
                 </button>
               </div>
 
-              {/* Tab Content Body */}
-              <div className="py-2 text-xs text-stone-600 leading-relaxed min-h-[100px]">
+              {/* Tab Content */}
+              <div className="py-2 text-xs text-gray-600 leading-relaxed min-h-[100px]">
                 {activeTab === "overview" && (
                   <div className="space-y-2">
                     <p>{product.description}</p>
-                    <div className="pt-2">
-                      <p className="font-semibold text-stone-900 mb-1">Key Salon Benefits:</p>
-                      <ul className="list-disc list-inside space-y-1 text-stone-600">
-                        {product.benefits.map((b, i) => (
-                          <li key={i}>{b}</li>
-                        ))}
-                      </ul>
-                    </div>
                   </div>
                 )}
 
                 {activeTab === "ingredients" && (
                   <div className="space-y-2">
-                    <p className="font-semibold text-stone-900">Formulated Actives:</p>
-                    <div className="space-y-1.5">
+                    <ul className="list-disc list-inside space-y-1 text-gray-600">
                       {product.keyIngredients.map((ing, i) => (
-                        <div key={i} className="p-2 bg-stone-50 rounded-lg border border-stone-200/80">
-                          <span className="font-semibold text-stone-800">• {ing}</span>
-                        </div>
+                        <li key={i}>{ing}</li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 )}
 
                 {activeTab === "howToUse" && (
                   <div className="space-y-2">
-                    <p className="font-semibold text-stone-900">Stylist Application Steps:</p>
                     <ol className="list-decimal list-inside space-y-1.5">
                       {product.howToUse.map((step, i) => (
-                        <li key={i} className="text-stone-700">{step}</li>
+                        <li key={i} className="text-gray-700">{step}</li>
                       ))}
                     </ol>
-                  </div>
-                )}
-
-                {activeTab === "reviews" && (
-                  <div className="space-y-3 max-h-48 overflow-y-auto pr-1">
-                    {product.reviewsList && product.reviewsList.length > 0 ? (
-                      product.reviewsList.map((r) => (
-                        <div key={r.id} className="p-3 bg-stone-50 rounded-xl border border-stone-200/80 space-y-1">
-                          <div className="flex justify-between items-center">
-                            <span className="font-bold text-stone-900">{r.userName}</span>
-                            <span className="text-[10px] text-stone-400">{r.date}</span>
-                          </div>
-                          {r.verifiedPro && (
-                            <span className="text-[10px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-semibold inline-block">
-                               {r.userRole || "Verified Beauty Specialist"}
-                            </span>
-                          )}
-                          <p className="text-stone-600 text-xs mt-1">{r.comment}</p>
-                        </div>
-                      ))
-                    ) : (
-                      <p className="text-stone-400 italic">No customer reviews yet. Be the first to review!</p>
-                    )}
                   </div>
                 )}
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="space-y-3 pt-4 border-t border-stone-200">
+            {/* Actions */}
+            <div className="space-y-3 pt-4 border-t border-gray-100">
               <div className="flex items-center gap-3">
                 {/* Quantity Control */}
-                <div className="flex items-center border border-stone-300 rounded-xl overflow-hidden bg-stone-50">
+                <div className="flex items-center border border-gray-300 rounded bg-white">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="px-3 py-2 text-stone-700 hover:bg-stone-200"
+                    className="px-4 py-3 text-gray-700 hover:bg-gray-50"
                   >
                     -
                   </button>
-                  <span className="px-3 py-2 text-xs font-bold text-stone-900">{quantity}</span>
+                  <span className="px-2 py-3 text-sm font-bold text-gray-900 min-w-[32px] text-center">{quantity}</span>
                   <button
                     onClick={() => setQuantity(quantity + 1)}
-                    className="px-3 py-2 text-stone-700 hover:bg-stone-200"
+                    className="px-4 py-3 text-gray-700 hover:bg-gray-50"
                   >
                     +
                   </button>
@@ -304,35 +241,35 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     onAddToCart(product, selectedVariant, quantity);
                     onClose();
                   }}
-                  className="flex-1 py-3 bg-[#C5A059] hover:bg-[#B38F48] text-[#141414] rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all"
+                  className="flex-1 py-3 bg-gray-900 hover:bg-black text-white rounded font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
                 >
-                  <ShoppingBag className="w-4 h-4 text-[#141414]" /> Add to Bag
+                  Add to Cart
                 </button>
 
                 {/* Wishlist Toggle */}
                 <button
                   onClick={() => onToggleWishlist(product)}
-                  className={`p-3 rounded-xl border transition-all ${
+                  className={`p-3 rounded border transition-all ${
                     isWishlisted
-                      ? "bg-rose-50 text-rose-600 border-rose-200"
-                      : "border-stone-200 text-stone-700 hover:bg-stone-100"
+                      ? "bg-red-50 text-red-500 border-red-200"
+                      : "border-gray-300 text-gray-700 hover:bg-gray-50"
                   }`}
                 >
-                  <Heart className={`w-4 h-4 ${isWishlisted ? "fill-current" : ""}`} />
+                  <Heart className={`w-5 h-5 ${isWishlisted ? "fill-current" : ""}`} />
                 </button>
               </div>
 
-              {/* WhatsApp Quick Product Enquiry Button */}
+              {/* WhatsApp Quick Product Enquiry */}
               <a
                 href={`https://wa.me/916363250118?text=${encodeURIComponent(
-                  `Hello TISFY SHOP, I have a query about: ${product.name} (ID: ${product.id}). Is this available for salon bulk order?`
+                  `Hello TISFY SHOP, I have a query about: ${product.name} (ID: ${product.id}).`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300/80 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-2.5 bg-green-50 hover:bg-green-100 text-green-900 border border-green-200 rounded font-bold text-xs uppercase tracking-wide flex items-center justify-center gap-2 transition-colors mt-2"
               >
-                <MessageSquare className="w-4 h-4 text-emerald-600" />
-                Ask Beauty Specialist on WhatsApp (6363250118)
+                <MessageSquare className="w-4 h-4 text-green-600" />
+                Ask on WhatsApp
               </a>
             </div>
           </div>
