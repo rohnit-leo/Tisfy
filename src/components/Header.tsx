@@ -104,12 +104,6 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   Contact
                 </button>
-                <button
-                  onClick={() => setActiveView("admin")}
-                  className={`px-2.5 py-1 rounded bg-rose-600 text-white font-bold hover:bg-rose-700 transition-colors ${activeView === "admin" ? "ring-2 ring-rose-400" : ""}`}
-                >
-                  Admin CRM
-                </button>
               </nav>
             </div>
 
@@ -233,15 +227,6 @@ export const Header: React.FC<HeaderProps> = ({
                   className="w-full text-left py-2 hover:text-gray-500 transition-colors"
                 >
                   Contact
-                </button>
-                <button
-                  onClick={() => {
-                    setActiveView("admin");
-                    setMobileMenuOpen(false);
-                  }}
-                  className="w-full text-left py-2 text-rose-600 font-extrabold hover:text-rose-700 transition-colors"
-                >
-                  Admin CRM Panel
                 </button>
               </div>
               

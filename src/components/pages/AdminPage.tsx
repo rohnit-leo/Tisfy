@@ -1401,6 +1401,15 @@ const VideosTab: React.FC<{
             </div>
           </div>
 
+          {editingVideo.videoUrl && (
+            <div className="pt-2">
+              <p className="text-xs font-bold text-gray-700 mb-1">Video Preview:</p>
+              <div className="max-w-xs h-48 bg-black rounded-xl overflow-hidden border">
+                <video src={editingVideo.videoUrl} controls className="w-full h-full object-contain" />
+              </div>
+            </div>
+          )}
+
           <div className="flex justify-end gap-3 pt-3 border-t border-gray-200">
             <button type="button" onClick={() => setEditingVideo(null)} className="px-4 py-2 rounded-xl bg-gray-200 text-xs font-bold">
               Cancel
@@ -1418,12 +1427,17 @@ const VideosTab: React.FC<{
           <div key={v.id} className="bg-white rounded-2xl p-3 shadow-sm border border-gray-200 flex flex-col justify-between">
             <div>
               <div className="relative h-48 bg-black rounded-xl overflow-hidden mb-3">
-                <video src={v.videoUrl} className="w-full h-full object-cover" muted />
-                <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-bold uppercase">
+                <video src={v.videoUrl} controls className="w-full h-full object-cover" />
+                <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-bold uppercase pointer-events-none">
                   {v.category || "Reel"}
                 </span>
               </div>
               <h3 className="text-xs font-bold text-gray-900 truncate">{v.title}</h3>
+              {v.linkedProductId && (
+                <p className="text-[10px] text-gray-500 mt-0.5">
+                  Linked: <span className="font-semibold text-rose-600">{products.find(p => p.id === v.linkedProductId)?.name || v.linkedProductId}</span>
+                </p>
+              )}
             </div>
 
             <div className="flex items-center justify-between mt-3 pt-2 border-t border-gray-100">

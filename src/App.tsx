@@ -54,7 +54,10 @@ import {
   subscribeBrands,
   subscribeBanners,
   subscribeVideos,
-  seedFirestoreIfEmpty
+  seedFirestoreIfEmpty,
+  INITIAL_CATEGORIES,
+  INITIAL_BANNERS,
+  INITIAL_VIDEOS
 } from "./services/firestoreService";
 
 export function App() {
@@ -65,10 +68,10 @@ export function App() {
 
   // Real-time Firestore Collections State
   const [products, setProducts] = useState<Product[]>(sampleProducts);
-  const [categories, setCategories] = useState<CategoryItem[]>([]);
+  const [categories, setCategories] = useState<CategoryItem[]>(INITIAL_CATEGORIES);
   const [brands, setBrands] = useState<Brand[]>(sampleBrands);
-  const [banners, setBanners] = useState<BannerItem[]>([]);
-  const [videos, setVideos] = useState<VideoItem[]>([]);
+  const [banners, setBanners] = useState<BannerItem[]>(INITIAL_BANNERS);
+  const [videos, setVideos] = useState<VideoItem[]>(INITIAL_VIDEOS);
 
   // Seed Firestore & Subscribe to Realtime Updates
   useEffect(() => {
@@ -242,6 +245,37 @@ export function App() {
   const wishlistedProducts = products.filter((p) => wishlistIds.includes(p.id));
   const comparedProducts = products.filter((p) => comparedIds.includes(p.id));
 
+  // Banner Click Linking Navigation
+  const handleBannerClick = (banner: BannerItem) => {
+    if (!banner || !banner.linkValue) return;
+
+    if (banner.linkType === "category") {
+      setSelectedCategory(banner.linkValue as ProductCategory);
+      setActiveView("shop");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (banner.linkType === "brand") {
+      setSelectedBrand(banner.linkValue);
+      setActiveView("brands");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (banner.linkType === "product") {
+      const prod = products.find(
+        (p) => p.id === banner.linkValue || p.name.toLowerCase() === banner.linkValue.toLowerCase()
+      );
+      if (prod) {
+        setQuickViewProduct(prod);
+      } else {
+        setActiveView("shop");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    } else if (banner.linkType === "custom") {
+      if (banner.linkValue.startsWith("http")) {
+        window.open(banner.linkValue, "_blank");
+      } else {
+        window.location.hash = banner.linkValue;
+      }
+    }
+  };
+
   // Dynamic Banners Helper
   const topBarBanners = banners.filter((b) => b.section === "top_bar" && b.active !== false);
   const heroBanners = banners.filter((b) => b.section === "hero" && b.active !== false);
@@ -277,14 +311,8 @@ export function App() {
           <>
             {/* Top Posters Above Hero Below Header */}
             <TwoColumnBanners
-              images={
-                topBarBanners.length > 0
-                  ? topBarBanners.map((b) => b.imageUrl)
-                  : [
-                      "https://dmqvyrsbaszmina8.public.blob.vercel-storage.com/WhatsApp%20Image%202026-07-31%20at%2011.52.38%20PM%20%281%29.jpeg",
-                      "https://dmqvyrsbaszmina8.public.blob.vercel-storage.com/WhatsApp%20Image%202026-07-31%20at%2011.58.59%20PM%20%281%29.jpeg"
-                    ]
-              }
+              banners={topBarBanners}
+              onBannerClick={handleBannerClick}
             />
 
             <HeroBanner setActiveView={setActiveView} />
@@ -303,40 +331,28 @@ export function App() {
             />
 
             <BannerCarousel
-              images={
-                carouselBanners.length > 0
-                  ? carouselBanners.map((b) => b.imageUrl)
-                  : [
-                      "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.15%20PM%20%281%29.jpeg",
-                      "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.15%20PM.jpeg"
-                    ]
-              }
+              banners={carouselBanners}
+              onBannerClick={handleBannerClick}
             />
 
             <TwoColumnBanners
-              images={
-                twoColumnBanners.length > 0
-                  ? twoColumnBanners.map((b) => b.imageUrl)
-                  : [
-                      "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.16%20PM%20%281%29.jpeg",
-                      "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.16%20PM%20%282%29.jpeg"
-                    ]
-              }
+              banners={twoColumnBanners}
+              onBannerClick={handleBannerClick}
             />
 
-            <HorizontalBanner
-              imageUrl={
-                horizontalBanners[0]?.imageUrl ||
-                "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.14%20PM%20%281%29.jpeg"
-              }
-            />
+            {horizontalBanners[0] && (
+              <HorizontalBanner
+                banner={horizontalBanners[0]}
+                onBannerClick={handleBannerClick}
+              />
+            )}
 
-            <HorizontalBanner
-              imageUrl={
-                horizontalBanners[1]?.imageUrl ||
-                "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.14%20PM.jpeg"
-              }
-            />
+            {horizontalBanners[1] && (
+              <HorizontalBanner
+                banner={horizontalBanners[1]}
+                onBannerClick={handleBannerClick}
+              />
+            )}
 
             <ProductSlider
               title="Combo Offers & Value Sets"
@@ -348,8 +364,11 @@ export function App() {
               wishlistIds={wishlistIds}
             />
 
-            {horizontalBanners[2]?.imageUrl && (
-              <HorizontalBanner imageUrl={horizontalBanners[2].imageUrl} />
+            {horizontalBanners[2] && (
+              <HorizontalBanner
+                banner={horizontalBanners[2]}
+                onBannerClick={handleBannerClick}
+              />
             )}
 
             <FeaturedCollections
