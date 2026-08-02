@@ -1,15 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { SmartFloatingMenu } from "./components/SmartFloatingMenu";
-import { ProductCard } from "./components/ProductCard";
 import { ProductDetailModal } from "./components/ProductDetailModal";
 import { CartDrawer } from "./components/CartDrawer";
 import { CheckoutModal } from "./components/CheckoutModal";
 import { WishlistDrawer } from "./components/WishlistDrawer";
 import { ProductComparisonModal } from "./components/ProductComparisonModal";
 import { SearchModal } from "./components/SearchModal";
-import { SiteLoader } from "./components/SiteLoader";
 
 // Home Page Sections
 import { HeroBanner } from "./components/sections/HeroBanner";
@@ -27,22 +24,107 @@ import { InteractiveFormsSection } from "./components/sections/InteractiveFormsS
 import { SEOContainer } from "./components/sections/SEOContainer";
 import { ProductSlider } from "./components/sections/ProductSlider";
 import { HorizontalBanner, TwoColumnBanners, BannerCarousel } from "./components/sections/BannerBlocks";
+import { VideoReelsSection } from "./components/sections/VideoReelsSection";
 
 // Full Pages
 import { ShopPage } from "./components/pages/ShopPage";
 import { JournalPage } from "./components/pages/JournalPage";
 import { AboutPage } from "./components/pages/AboutPage";
 import { ContactPage } from "./components/pages/ContactPage";
+import { BrandsPage } from "./components/pages/BrandsPage";
+import { AdminPage } from "./components/pages/AdminPage";
 
-// Datasets
+// Datasets & Firestore Services
 import { PRODUCTS as sampleProducts } from "./data/products";
-import { Product, CartItem, PageView, ProductCategory, ProductVariant } from "./types";
+import { BRANDS as sampleBrands } from "./data/brands";
+import {
+  Product,
+  CartItem,
+  PageView,
+  ProductCategory,
+  ProductVariant,
+  Brand,
+  CategoryItem,
+  BannerItem,
+  VideoItem
+} from "./types";
+import {
+  subscribeProducts,
+  subscribeCategories,
+  subscribeBrands,
+  subscribeBanners,
+  subscribeVideos,
+  seedFirestoreIfEmpty
+} from "./services/firestoreService";
 
 export function App() {
-  const [siteLoading, setSiteLoading] = useState(true);
+  // Navigation & View State
   const [activeView, setActiveView] = useState<PageView>("home");
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | "all">("all");
   const [selectedBrand, setSelectedBrand] = useState<string | "all">("all");
+
+  // Real-time Firestore Collections State
+  const [products, setProducts] = useState<Product[]>(sampleProducts);
+  const [categories, setCategories] = useState<CategoryItem[]>([]);
+  const [brands, setBrands] = useState<Brand[]>(sampleBrands);
+  const [banners, setBanners] = useState<BannerItem[]>([]);
+  const [videos, setVideos] = useState<VideoItem[]>([]);
+
+  // Seed Firestore & Subscribe to Realtime Updates
+  useEffect(() => {
+    seedFirestoreIfEmpty();
+
+    const unsubProducts = subscribeProducts((data) => {
+      if (data && data.length > 0) setProducts(data);
+    });
+
+    const unsubCategories = subscribeCategories((data) => {
+      if (data && data.length > 0) setCategories(data);
+    });
+
+    const unsubBrands = subscribeBrands((data) => {
+      if (data && data.length > 0) setBrands(data);
+    });
+
+    const unsubBanners = subscribeBanners((data) => {
+      if (data && data.length > 0) setBanners(data);
+    });
+
+    const unsubVideos = subscribeVideos((data) => {
+      if (data && data.length > 0) setVideos(data);
+    });
+
+    return () => {
+      unsubProducts();
+      unsubCategories();
+      unsubBrands();
+      unsubBanners();
+      unsubVideos();
+    };
+  }, []);
+
+  // Hash Navigation Handler (for /#admin or direct links)
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === "#admin" || hash === "#/admin") {
+        setActiveView("admin");
+      } else if (hash === "#brands" || hash === "#/brands") {
+        setActiveView("brands");
+      }
+    };
+
+    handleHashChange();
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  // Sync hash when activeView changes to admin
+  useEffect(() => {
+    if (activeView === "admin" && !window.location.hash.includes("admin")) {
+      window.location.hash = "admin";
+    }
+  }, [activeView]);
 
   // Local Storage Cart State
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
@@ -157,74 +239,121 @@ export function App() {
     });
   };
 
-  const wishlistedProducts = sampleProducts.filter((p) => wishlistIds.includes(p.id));
-  const comparedProducts = sampleProducts.filter((p) => comparedIds.includes(p.id));
+  const wishlistedProducts = products.filter((p) => wishlistIds.includes(p.id));
+  const comparedProducts = products.filter((p) => comparedIds.includes(p.id));
+
+  // Dynamic Banners Helper
+  const topBarBanners = banners.filter((b) => b.section === "top_bar" && b.active !== false);
+  const heroBanners = banners.filter((b) => b.section === "hero" && b.active !== false);
+  const carouselBanners = banners.filter((b) => b.section === "carousel" && b.active !== false);
+  const twoColumnBanners = banners.filter((b) => b.section === "two_column" && b.active !== false);
+  const horizontalBanners = banners.filter((b) => b.section === "horizontal" && b.active !== false);
 
   return (
-    <div className="min-h-screen bg-white font-sans text-stone-900 flex flex-col justify-between selection:bg-amber-200 selection:text-stone-900">
-      {/* Site Splash Loader */}
-      {siteLoading && <SiteLoader onComplete={() => setSiteLoading(false)} />}
-
+    <div className="min-h-screen bg-white font-sans text-stone-900 flex flex-col justify-between selection:bg-rose-200 selection:text-stone-900">
+      
       {/* Enterprise Schema & Meta Titles */}
       <SEOContainer activeView={activeView} />
 
-      {/* Global Header */}
-      <Header
-        activeView={activeView}
-        setActiveView={setActiveView}
-        cartCount={cartItems.reduce((sum, item) => sum + item.quantity, 0)}
-        wishlistCount={wishlistIds.length}
-        onOpenCart={() => setIsCartOpen(true)}
-        onOpenWishlist={() => setIsWishlistOpen(true)}
-        onOpenSearch={() => setIsSearchModalOpen(true)}
-        onOpenComparison={() => setIsCompareModalOpen(true)}
-        selectedCategory={selectedCategory as ProductCategory}
-        setSelectedCategory={(cat) => setSelectedCategory(cat as any)}
-      />
+      {/* Global Header (Hidden on Admin Page for full CRM width) */}
+      {activeView !== "admin" && (
+        <Header
+          activeView={activeView}
+          setActiveView={setActiveView}
+          cartCount={cartItems.reduce((sum, item) => sum + item.quantity, 0)}
+          wishlistCount={wishlistIds.length}
+          onOpenCart={() => setIsCartOpen(true)}
+          onOpenWishlist={() => setIsWishlistOpen(true)}
+          onOpenSearch={() => setIsSearchModalOpen(true)}
+          onOpenComparison={() => setIsCompareModalOpen(true)}
+          selectedCategory={selectedCategory as ProductCategory}
+          setSelectedCategory={(cat) => setSelectedCategory(cat as any)}
+        />
+      )}
 
       {/* Main Content Area Routing */}
       <main className="flex-1">
         {activeView === "home" && (
           <>
-            <TwoColumnBanners images={[
-              "https://dmqvyrsbaszmina8.public.blob.vercel-storage.com/WhatsApp%20Image%202026-07-31%20at%2011.52.38%20PM%20%281%29.jpeg",
-              "https://dmqvyrsbaszmina8.public.blob.vercel-storage.com/WhatsApp%20Image%202026-07-31%20at%2011.58.59%20PM%20%281%29.jpeg"
-            ]} />
+            {/* Top Posters Above Hero Below Header */}
+            <TwoColumnBanners
+              images={
+                topBarBanners.length > 0
+                  ? topBarBanners.map((b) => b.imageUrl)
+                  : [
+                      "https://dmqvyrsbaszmina8.public.blob.vercel-storage.com/WhatsApp%20Image%202026-07-31%20at%2011.52.38%20PM%20%281%29.jpeg",
+                      "https://dmqvyrsbaszmina8.public.blob.vercel-storage.com/WhatsApp%20Image%202026-07-31%20at%2011.58.59%20PM%20%281%29.jpeg"
+                    ]
+              }
+            />
+
             <HeroBanner setActiveView={setActiveView} />
+
+            {/* Slideable Video Reels Section */}
+            <VideoReelsSection
+              videos={videos}
+              products={products}
+              onSelectProduct={(p) => setQuickViewProduct(p)}
+              onAddToCart={(p) => handleAddToCart(p)}
+            />
+
             <CategoryGrid
               setActiveView={setActiveView}
               setSelectedCategory={(cat) => setSelectedCategory(cat as any)}
             />
-            <BannerCarousel images={[
-              "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.15%20PM%20%281%29.jpeg",
-              "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.15%20PM.jpeg"
-            ]} />
-            
-            <TwoColumnBanners images={[
-              "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.16%20PM%20%281%29.jpeg",
-              "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.16%20PM%20%282%29.jpeg",
-              "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.16%20PM.jpeg",
-              "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.17%20PM.jpeg"
-            ]} />
 
-            <HorizontalBanner imageUrl="https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.14%20PM%20%281%29.jpeg" />
-            
-            <HorizontalBanner imageUrl="https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.14%20PM.jpeg" />
-            
+            <BannerCarousel
+              images={
+                carouselBanners.length > 0
+                  ? carouselBanners.map((b) => b.imageUrl)
+                  : [
+                      "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.15%20PM%20%281%29.jpeg",
+                      "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.15%20PM.jpeg"
+                    ]
+              }
+            />
+
+            <TwoColumnBanners
+              images={
+                twoColumnBanners.length > 0
+                  ? twoColumnBanners.map((b) => b.imageUrl)
+                  : [
+                      "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.16%20PM%20%281%29.jpeg",
+                      "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.16%20PM%20%282%29.jpeg"
+                    ]
+              }
+            />
+
+            <HorizontalBanner
+              imageUrl={
+                horizontalBanners[0]?.imageUrl ||
+                "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.14%20PM%20%281%29.jpeg"
+              }
+            />
+
+            <HorizontalBanner
+              imageUrl={
+                horizontalBanners[1]?.imageUrl ||
+                "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.42.14%20PM.jpeg"
+              }
+            />
+
             <ProductSlider
-              title="Combo Offer"
-              subtitle="Value packs and special combos."
-              products={sampleProducts.slice(0, 8)}
+              title="Combo Offers & Value Sets"
+              subtitle="Salon-grade bundling for maximum savings."
+              products={products.slice(0, 8)}
               onQuickView={(p) => setQuickViewProduct(p)}
               onAddToCart={(p) => handleAddToCart(p)}
               onToggleWishlist={handleToggleWishlist}
               wishlistIds={wishlistIds}
             />
 
-            <HorizontalBanner imageUrl="https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/bannersandposters/WhatsApp%20Image%202026-07-31%20at%2011.52.38%20PM.jpeg" />
-            
+            {horizontalBanners[2]?.imageUrl && (
+              <HorizontalBanner imageUrl={horizontalBanners[2].imageUrl} />
+            )}
+
             <FeaturedCollections
-              products={sampleProducts}
+              products={products}
               onQuickView={(p) => setQuickViewProduct(p)}
               onAddToCart={(p) => handleAddToCart(p)}
               onToggleWishlist={handleToggleWishlist}
@@ -234,17 +363,17 @@ export function App() {
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             />
-            
+
             <ProductSlider
               title="New Arrivals"
-              subtitle="Discover our latest professional beauty products."
-              products={sampleProducts.slice(8, 16)}
+              subtitle="Discover our latest professional beauty innovations."
+              products={products.slice(8, 16)}
               onQuickView={(p) => setQuickViewProduct(p)}
               onAddToCart={(p) => handleAddToCart(p)}
               onToggleWishlist={handleToggleWishlist}
               wishlistIds={wishlistIds}
             />
-            
+
             <BrandsShowcase
               setActiveView={setActiveView}
               onSelectBrand={(b) => setSelectedBrand(b)}
@@ -254,7 +383,7 @@ export function App() {
 
         {activeView === "shop" && (
           <ShopPage
-            products={sampleProducts}
+            products={products}
             selectedCategory={selectedCategory}
             setSelectedCategory={setSelectedCategory}
             selectedBrand={selectedBrand}
@@ -268,10 +397,35 @@ export function App() {
           />
         )}
 
+        {activeView === "brands" && (
+          <BrandsPage
+            brands={brands}
+            products={products}
+            selectedBrandId={selectedBrand}
+            onSelectBrand={(bId) => setSelectedBrand(bId)}
+            onQuickView={(p) => setQuickViewProduct(p)}
+            onAddToCart={(p) => handleAddToCart(p)}
+            onToggleWishlist={handleToggleWishlist}
+            wishlistIds={wishlistIds}
+            setActiveView={setActiveView}
+          />
+        )}
+
+        {activeView === "admin" && (
+          <AdminPage
+            products={products}
+            categories={categories}
+            brands={brands}
+            banners={banners}
+            videos={videos}
+            setActiveView={setActiveView}
+          />
+        )}
+
         {activeView === "ai-routine" && (
           <div className="py-8 bg-[#FDFCFB] min-h-screen">
             <AIRoutineBuilder
-              products={sampleProducts}
+              products={products}
               onSelectProduct={(p) => setQuickViewProduct(p)}
             />
           </div>
@@ -280,7 +434,7 @@ export function App() {
         {activeView === "quiz" && (
           <div className="py-12 bg-white min-h-screen">
             <HairSkinQuiz
-              products={sampleProducts}
+              products={products}
               onSelectProduct={(p) => setQuickViewProduct(p)}
               onAddToCart={(p) => handleAddToCart(p)}
             />
@@ -304,8 +458,8 @@ export function App() {
         {activeView === "contact" && <ContactPage />}
       </main>
 
-      {/* Global Footer with Developer Credit */}
-      <Footer setActiveView={setActiveView} />
+      {/* Global Footer (Hidden on Admin Page) */}
+      {activeView !== "admin" && <Footer setActiveView={setActiveView} />}
 
       {/* Product Quick View Detail Modal */}
       <ProductDetailModal
@@ -359,7 +513,7 @@ export function App() {
       <SearchModal
         isOpen={isSearchModalOpen}
         onClose={() => setIsSearchModalOpen(false)}
-        products={sampleProducts}
+        products={products}
         onSelectProduct={(p) => setQuickViewProduct(p)}
       />
     </div>

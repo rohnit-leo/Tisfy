@@ -87,6 +87,12 @@ export const Header: React.FC<HeaderProps> = ({
                   Shop
                 </button>
                 <button
+                  onClick={() => setActiveView("brands")}
+                  className={`transition-colors hover:text-black ${activeView === "brands" ? "text-black" : "text-gray-500"}`}
+                >
+                  Brands
+                </button>
+                <button
                   onClick={() => setActiveView("about")}
                   className={`transition-colors hover:text-black ${activeView === "about" ? "text-black" : "text-gray-500"}`}
                 >
@@ -97,6 +103,12 @@ export const Header: React.FC<HeaderProps> = ({
                   className={`transition-colors hover:text-black ${activeView === "contact" ? "text-black" : "text-gray-500"}`}
                 >
                   Contact
+                </button>
+                <button
+                  onClick={() => setActiveView("admin")}
+                  className={`px-2.5 py-1 rounded bg-rose-600 text-white font-bold hover:bg-rose-700 transition-colors ${activeView === "admin" ? "ring-2 ring-rose-400" : ""}`}
+                >
+                  Admin CRM
                 </button>
               </nav>
             </div>
@@ -197,6 +209,15 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
                 <button
                   onClick={() => {
+                    setActiveView("brands");
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full text-left py-2 hover:text-gray-500 transition-colors"
+                >
+                  Brands Directory
+                </button>
+                <button
+                  onClick={() => {
                     setActiveView("about");
                     setMobileMenuOpen(false);
                   }}
@@ -212,6 +233,15 @@ export const Header: React.FC<HeaderProps> = ({
                   className="w-full text-left py-2 hover:text-gray-500 transition-colors"
                 >
                   Contact
+                </button>
+                <button
+                  onClick={() => {
+                    setActiveView("admin");
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full text-left py-2 text-rose-600 font-extrabold hover:text-rose-700 transition-colors"
+                >
+                  Admin CRM Panel
                 </button>
               </div>
               

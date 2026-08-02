@@ -135,6 +135,41 @@ export interface AIRoutineResult {
   ingredientsToAvoid: string[];
 }
 
+export interface VideoItem {
+  id: string;
+  title: string;
+  videoUrl: string;
+  thumbnailUrl?: string;
+  category?: string;
+  linkedProductId?: string;
+  linkedCategory?: string;
+  active: boolean;
+  order: number;
+}
+
+export interface BannerItem {
+  id: string;
+  name: string;
+  imageUrl: string;
+  section: "top_bar" | "hero" | "carousel" | "two_column" | "horizontal" | "promo";
+  linkType?: "category" | "product" | "brand" | "custom";
+  linkValue?: string;
+  active: boolean;
+  order: number;
+}
+
+export interface CategoryItem {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  coverImage: string;
+  bannerImage?: string;
+  productCount?: number;
+  active: boolean;
+  order: number;
+}
+
 export type PageView =
   | "home"
   | "shop"
@@ -148,4 +183,6 @@ export type PageView =
   | "forms"
   | "contact"
   | "about"
-  | "orders";
+  | "orders"
+  | "brands"
+  | "admin";
