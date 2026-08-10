@@ -7,6 +7,8 @@ import { CheckoutModal } from "./components/CheckoutModal";
 import { WishlistDrawer } from "./components/WishlistDrawer";
 import { ProductComparisonModal } from "./components/ProductComparisonModal";
 import { SearchModal } from "./components/SearchModal";
+import { LoginModal } from "./components/LoginModal";
+import { auth } from "./lib/firebase";
 
 // Home Page Sections
 import { HeroBanner } from "./components/sections/HeroBanner";
@@ -60,6 +62,10 @@ import {
   INITIAL_VIDEOS
 } from "./services/firestoreService";
 
+import { AdminAuthModal } from "./components/AdminAuthModal";
+
+import { HistoryPage } from "./components/pages/HistoryPage";
+
 export function App() {
   // Navigation & View State
   const [activeView, setActiveView] = useState<PageView>("home");
@@ -72,6 +78,18 @@ export function App() {
   const [brands, setBrands] = useState<Brand[]>(sampleBrands);
   const [banners, setBanners] = useState<BannerItem[]>(INITIAL_BANNERS);
   const [videos, setVideos] = useState<VideoItem[]>(INITIAL_VIDEOS);
+
+  // Auth State
+  const [user, setUser] = useState<any>(null);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+
+  useEffect(() => {
+    const unsub = auth.onAuthStateChanged((u: any) => {
+      setUser(u);
+    });
+    return () => unsub();
+  }, []);
 
   // Seed Firestore & Subscribe to Realtime Updates
   useEffect(() => {
@@ -302,6 +320,12 @@ export function App() {
           onOpenComparison={() => setIsCompareModalOpen(true)}
           selectedCategory={selectedCategory as ProductCategory}
           setSelectedCategory={(cat) => setSelectedCategory(cat as any)}
+          user={user}
+          onLoginClick={() => setIsLoginModalOpen(true)}
+          onLogoutClick={() => {
+            auth.signOut();
+            setActiveView("home");
+          }}
         />
       )}
 
@@ -431,14 +455,21 @@ export function App() {
         )}
 
         {activeView === "admin" && (
-          <AdminPage
-            products={products}
-            categories={categories}
-            brands={brands}
-            banners={banners}
-            videos={videos}
-            setActiveView={setActiveView}
-          />
+          isAdminAuthenticated ? (
+            <AdminPage
+              products={products}
+              categories={categories}
+              brands={brands}
+              banners={banners}
+              videos={videos}
+              setActiveView={setActiveView}
+            />
+          ) : (
+            <AdminAuthModal 
+              onSuccess={() => setIsAdminAuthenticated(true)}
+              onCancel={() => setActiveView("home")}
+            />
+          )
         )}
 
         {activeView === "ai-routine" && (
@@ -475,6 +506,8 @@ export function App() {
         {activeView === "about" && <AboutPage />}
 
         {activeView === "contact" && <ContactPage />}
+
+        {activeView === "history" && <HistoryPage user={user} />}
       </main>
 
       {/* Global Footer (Hidden on Admin Page) */}
@@ -502,12 +535,18 @@ export function App() {
         }}
       />
 
-      {/* WhatsApp Checkout Modal */}
+      {/* Checkout Modal */}
       <CheckoutModal
         isOpen={isCheckoutModalOpen}
         onClose={() => setIsCheckoutModalOpen(false)}
         items={cartItems}
         onClearCart={handleClearCart}
+        user={user}
+      />
+
+      <LoginModal
+        isOpen={isLoginModalOpen}
+        onClose={() => setIsLoginModalOpen(false)}
       />
 
       {/* Saved Wishlist Drawer */}

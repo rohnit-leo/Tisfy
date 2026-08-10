@@ -185,4 +185,16 @@ export type PageView =
   | "about"
   | "orders"
   | "brands"
-  | "admin";
+  | "admin"
+  | "history";
+
+export interface Order {
+  id: string;
+  userId: string;
+  customerDetails: CustomerDetails;
+  items: CartItem[];
+  totalAmount: number;
+  status: "pending_payment" | "paid" | "processing" | "shipped" | "delivered" | "cancelled";
+  paymentMethod: "upi" | "cod";
+  createdAt: number;
+}

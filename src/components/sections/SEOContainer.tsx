@@ -22,6 +22,7 @@ export const SEOContainer: React.FC<SEOContainerProps> = ({ activeView }) => {
       about: "About TISFY SHOP | India's #1 Authentic Salon Marketplace",
       contact: "Contact Us & WhatsApp Helpline (6363250118) | TISFY SHOP",
       orders: "My Orders & Wholesale History | TISFY SHOP",
+      history: "My Order History | TISFY SHOP",
       brands: "Official Partner Brands | Shop Authorized Beauty Brands | TISFY SHOP",
       admin: "Tisfy Shop Control Center & CRM Admin Panel | Realtime Management"
     };

@@ -4,7 +4,10 @@ import {
   Search,
   Menu,
   X,
-  Truck
+  Truck,
+  User,
+  ChevronDown,
+  LogOut
 } from "lucide-react";
 import { PageView, ProductCategory } from "../types";
 
@@ -19,6 +22,9 @@ interface HeaderProps {
   onOpenComparison: () => void;
   selectedCategory: ProductCategory;
   setSelectedCategory: (cat: ProductCategory) => void;
+  user?: any;
+  onLoginClick?: () => void;
+  onLogoutClick?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -28,8 +34,13 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenCart,
   onOpenSearch,
   setSelectedCategory,
+  user,
+  onLoginClick,
+  onLogoutClick,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isCategoryOpen, setIsCategoryOpen] = useState(false);
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 
   const categoriesNav = [
     { id: "haircare", label: "Haircare" },
@@ -77,15 +88,43 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   Home
                 </button>
-                <button
-                  onClick={() => {
-                    setSelectedCategory("all");
-                    setActiveView("shop");
-                  }}
-                  className={`transition-colors hover:text-black ${activeView === "shop" ? "text-black" : "text-gray-500"}`}
-                >
-                  Shop
-                </button>
+                <div className="relative group">
+                  <button
+                    onClick={() => {
+                      setSelectedCategory("all");
+                      setActiveView("shop");
+                    }}
+                    onMouseEnter={() => setIsCategoryOpen(true)}
+                    onMouseLeave={() => setIsCategoryOpen(false)}
+                    className={`flex items-center gap-1 transition-colors hover:text-black ${activeView === "shop" ? "text-black" : "text-gray-500"}`}
+                  >
+                    Shop <ChevronDown className="w-3 h-3" />
+                  </button>
+                  
+                  {isCategoryOpen && (
+                    <div 
+                      onMouseEnter={() => setIsCategoryOpen(true)}
+                      onMouseLeave={() => setIsCategoryOpen(false)}
+                      className="absolute top-full left-0 pt-4 w-48 z-50"
+                    >
+                      <div className="bg-white border border-gray-100 shadow-xl rounded-xl py-2 flex flex-col">
+                        {categoriesNav.map(cat => (
+                          <button
+                            key={cat.id}
+                            onClick={() => {
+                              setSelectedCategory(cat.id as any);
+                              setActiveView("shop");
+                              setIsCategoryOpen(false);
+                            }}
+                            className="px-4 py-2.5 text-left hover:bg-gray-50 text-gray-700 hover:text-black transition-colors"
+                          >
+                            {cat.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
                 <button
                   onClick={() => setActiveView("brands")}
                   className={`transition-colors hover:text-black ${activeView === "brands" ? "text-black" : "text-gray-500"}`}
@@ -123,6 +162,55 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* Right: Actions */}
             <div className="flex items-center justify-end flex-1 space-x-2 sm:space-x-4">
+              {user ? (
+                <div className="relative">
+                  <button
+                    onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
+                    className="flex items-center gap-2 p-1 text-gray-900 hover:text-gray-500 transition-colors"
+                  >
+                    {user.photoURL ? (
+                      <img src={user.photoURL} alt="User" className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover" />
+                    ) : (
+                      <User className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2} />
+                    )}
+                  </button>
+
+                  {isUserMenuOpen && (
+                    <div className="absolute right-0 top-full mt-2 w-48 bg-white border border-gray-100 shadow-xl rounded-xl py-2 z-50">
+                      <div className="px-4 py-2 border-b border-gray-50 mb-2">
+                        <p className="text-xs font-bold text-gray-900 truncate">{user.displayName || "Customer"}</p>
+                        <p className="text-[10px] text-gray-500 truncate">{user.email}</p>
+                      </div>
+                      <button
+                        onClick={() => {
+                          setActiveView("history");
+                          setIsUserMenuOpen(false);
+                        }}
+                        className="w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                      >
+                        Order History
+                      </button>
+                      <button
+                        onClick={() => {
+                          onLogoutClick?.();
+                          setIsUserMenuOpen(false);
+                        }}
+                        className="w-full text-left px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-gray-50 flex items-center justify-between"
+                      >
+                        Sign Out <LogOut className="w-3 h-3" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <button
+                  onClick={onLoginClick}
+                  className="hidden sm:block px-3 py-1.5 text-xs font-bold bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
+                >
+                  Log In
+                </button>
+              )}
+              
               <button
                 onClick={onOpenSearch}
                 className="p-1 text-gray-900 hover:text-gray-500 transition-colors"

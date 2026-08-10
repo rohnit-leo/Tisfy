@@ -174,32 +174,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           )}
         </div>
 
-        {/* Promo Code Section */}
-        {items.length > 0 && (
-          <div className="px-6 py-4 bg-gray-50 border-t border-gray-100">
-            <div className="flex gap-2">
-              <input
-                type="text"
-                placeholder="Promo code (e.g. TISFY10)"
-                value={couponCode}
-                onChange={(e) => setCouponCode(e.target.value)}
-                className="flex-1 px-3 py-2 text-xs bg-white border border-gray-200 rounded focus:outline-none focus:border-gray-900 uppercase"
-              />
-              <button
-                onClick={handleApplyCoupon}
-                className="px-4 py-2 bg-gray-900 text-white text-xs font-bold uppercase tracking-wider rounded hover:bg-black transition-colors"
-              >
-                Apply
-              </button>
-            </div>
-            {discountApplied && (
-              <p className="text-[10px] text-green-700 font-bold mt-2 uppercase tracking-wider">
-                 10% Discount Applied
-              </p>
-            )}
-          </div>
-        )}
-
         {/* Order Summary Footer */}
         {items.length > 0 && (
           <div className="p-6 bg-white border-t border-gray-200 space-y-4">
@@ -234,7 +208,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               onClick={onProceedToCheckout}
               className="w-full py-3.5 bg-gray-900 hover:bg-black text-white rounded font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors"
             >
-              <span>Checkout via WhatsApp</span>
+              <span>Checkout</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

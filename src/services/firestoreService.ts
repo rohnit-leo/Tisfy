@@ -6,7 +6,9 @@ import {
   deleteDoc,
   onSnapshot,
   getDocs,
-  writeBatch
+  writeBatch,
+  query,
+  where
 } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { Product, Brand, CategoryItem, BannerItem, VideoItem } from "../types";
@@ -424,5 +426,49 @@ export async function seedFirestoreIfEmpty() {
   await seedCollectionIfEmpty("brands", initialBrands);
   await seedCollectionIfEmpty("banners", INITIAL_BANNERS);
   await seedCollectionIfEmpty("videos", INITIAL_VIDEOS);
+}
+
+// 6. ORDERS
+import { Order } from "../types";
+
+export async function createOrder(order: Order) {
+  const ref = doc(db, "orders", order.id);
+  await setDoc(ref, order);
+}
+
+export function subscribeOrders(callback: (orders: Order[]) => void) {
+  const colRef = collection(db, "orders");
+  return onSnapshot(colRef, (snapshot) => {
+    const list: Order[] = [];
+    snapshot.forEach((docSnap) => {
+      list.push(docSnap.data() as Order);
+    });
+    list.sort((a, b) => b.createdAt - a.createdAt);
+    callback(list);
+  }, (error) => {
+    console.error("Orders subscription error:", error);
+    callback([]);
+  });
+}
+
+export function subscribeUserOrders(userId: string, callback: (orders: Order[]) => void) {
+  const colRef = collection(db, "orders");
+  const q = query(colRef, where("userId", "==", userId));
+  return onSnapshot(q, (snapshot) => {
+    const list: Order[] = [];
+    snapshot.forEach((docSnap) => {
+      list.push(docSnap.data() as Order);
+    });
+    list.sort((a, b) => b.createdAt - a.createdAt);
+    callback(list);
+  }, (error) => {
+    console.error("User orders subscription error:", error);
+    callback([]);
+  });
+}
+
+export async function updateOrderStatus(orderId: string, status: Order["status"]) {
+  const ref = doc(db, "orders", orderId);
+  await setDoc(ref, { status }, { merge: true });
 }
 
