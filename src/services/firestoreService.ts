@@ -11,9 +11,24 @@ import {
   where
 } from "firebase/firestore";
 import { db } from "../lib/firebase";
-import { Product, Brand, CategoryItem, BannerItem, VideoItem } from "../types";
+import { Product, Brand, CategoryItem, BannerItem, VideoItem, SiteSettings, Order } from "../types";
 import { PRODUCTS as initialProducts } from "../data/products";
 import { BRANDS as initialBrands } from "../data/brands";
+import { deleteVideoFile } from "../lib/indexedDbStorage";
+
+export const INITIAL_SITE_SETTINGS: SiteSettings = {
+  id: "general",
+  logoUrl: "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/IMG_3161.PNG",
+  siteTitle: "TISFY SHOP",
+  tagline: "Professional Salon & Beauty Marketplace",
+  phone: "+91 6363250118",
+  whatsappNumber: "+91 6363250118",
+  email: "info@tisfyshop.com",
+  address: "301 R.K Plaza, Basement Shop B-1, Old Tharagupet, Bengaluru – 560053",
+  upiId: "6363250118@ybl",
+  announcementText: "Free Shipping on all professional orders above ₹999 across India!",
+  freeShippingThreshold: 999
+};
 
 // Initial Categories
 export const INITIAL_CATEGORIES: CategoryItem[] = [
@@ -418,6 +433,29 @@ export async function saveVideo(video: VideoItem) {
 export async function deleteVideo(id: string) {
   const ref = doc(db, "videos", id);
   await deleteDoc(ref);
+  await deleteVideoFile(id);
+}
+
+// 6. SITE SETTINGS & LOGO
+export function subscribeSiteSettings(callback: (settings: SiteSettings) => void) {
+  const docRef = doc(db, "settings", "general");
+  return onSnapshot(docRef, (docSnap) => {
+    if (docSnap.exists()) {
+      callback({ ...INITIAL_SITE_SETTINGS, ...(docSnap.data() as SiteSettings) });
+    } else {
+      // Seed default settings
+      setDoc(docRef, INITIAL_SITE_SETTINGS, { merge: true }).catch(console.error);
+      callback(INITIAL_SITE_SETTINGS);
+    }
+  }, (error) => {
+    console.error("Settings subscription error:", error);
+    callback(INITIAL_SITE_SETTINGS);
+  });
+}
+
+export async function saveSiteSettings(settings: SiteSettings) {
+  const ref = doc(db, "settings", "general");
+  await setDoc(ref, settings, { merge: true });
 }
 
 export async function seedFirestoreIfEmpty() {
@@ -428,9 +466,7 @@ export async function seedFirestoreIfEmpty() {
   await seedCollectionIfEmpty("videos", INITIAL_VIDEOS);
 }
 
-// 6. ORDERS
-import { Order } from "../types";
-
+// 7. ORDERS
 export async function createOrder(order: Order) {
   const ref = doc(db, "orders", order.id);
   await setDoc(ref, order);

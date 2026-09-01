@@ -10,14 +10,15 @@ import {
   ExternalLink,
   MessageSquare
 } from "lucide-react";
-import { PageView, ProductCategory } from "../types";
+import { PageView, ProductCategory, SiteSettings } from "../types";
 
 interface FooterProps {
   setActiveView: (view: PageView) => void;
   setSelectedCategory?: (cat: ProductCategory) => void;
+  siteSettings?: SiteSettings;
 }
 
-export const Footer: React.FC<FooterProps> = ({ setActiveView, setSelectedCategory }) => {
+export const Footer: React.FC<FooterProps> = ({ setActiveView, setSelectedCategory, siteSettings }) => {
   const handleCatClick = (cat: ProductCategory) => {
     if (setSelectedCategory) {
       setSelectedCategory(cat);
@@ -30,6 +31,12 @@ export const Footer: React.FC<FooterProps> = ({ setActiveView, setSelectedCatego
     setActiveView(view);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  const logoUrl = siteSettings?.logoUrl || "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/IMG_3161.PNG";
+  const address = siteSettings?.address || "301 R.K Plaza, Basement Shop B-1, Old Tharagupet, Bengaluru – 560053";
+  const phone = siteSettings?.phone || "+91 6363250118";
+  const email = siteSettings?.email || "info@tisfyshop.com";
+  const whatsappNumber = (siteSettings?.whatsappNumber || "916363250118").replace(/\D/g, "");
 
   return (
     <footer className="bg-gray-50 text-gray-900 pt-16 pb-8 border-t border-gray-200 font-sans">
@@ -59,7 +66,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveView, setSelectedCatego
                 Express Shipping
               </h4>
               <p className="text-xs text-gray-500">
-                Free delivery on orders above ₹999.
+                Free delivery on orders above ₹{siteSettings?.freeShippingThreshold || 999}.
               </p>
             </div>
           </div>
@@ -87,7 +94,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveView, setSelectedCatego
                 24/7 Support
               </h4>
               <p className="text-xs text-gray-500">
-                Instant consultation on 6363250118.
+                Instant consultation on {phone}.
               </p>
             </div>
           </div>
@@ -101,36 +108,36 @@ export const Footer: React.FC<FooterProps> = ({ setActiveView, setSelectedCatego
           <div className="flex items-center space-x-3">
             <div className="h-10 w-auto">
               <img
-                src="https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/IMG_3161.PNG"
-                alt="Tisfy Shop Logo"
-                className="h-full w-auto object-contain grayscale"
+                src={logoUrl}
+                alt={siteSettings?.siteTitle || "Tisfy Shop Logo"}
+                className="h-full w-auto object-contain max-h-12"
               />
             </div>
           </div>
           <p className="text-xs text-gray-500 leading-relaxed pr-4">
-            Tisfy Shop is India's premier online marketplace for authentic professional salon products, haircare, skincare, makeup, and high-performance beauty appliances.
+            {siteSettings?.siteTitle || "Tisfy Shop"} is India's premier online marketplace for authentic professional salon products, haircare, skincare, makeup, and high-performance beauty appliances.
           </p>
 
           <div className="space-y-2 text-xs text-gray-600 pt-2">
             <div className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-gray-400" />
               <span>
-                301 R.K Plaza, Basement Shop B-1, Old Tharagupet, Bengaluru – 560053
+                {address}
               </span>
             </div>
             <div className="flex items-center gap-2.5">
               <Phone className="w-4 h-4 shrink-0 text-gray-400" />
-              <span>+91 6363250118</span>
+              <span>{phone}</span>
             </div>
             <div className="flex items-center gap-2.5">
               <Mail className="w-4 h-4 shrink-0 text-gray-400" />
-              <span>info@tisfyshop.com</span>
+              <span>{email}</span>
             </div>
           </div>
 
           <div className="pt-2">
             <a
-              href="https://wa.me/916363250118"
+              href={`https://wa.me/${whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded text-xs font-bold transition-colors"

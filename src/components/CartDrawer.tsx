@@ -29,25 +29,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 }) => {
   if (!isOpen) return null;
 
-  const [couponCode, setCouponCode] = useState("");
-  const [discountApplied, setDiscountApplied] = useState(false);
-
   const subtotal = items.reduce((acc, item) => {
     const itemPrice = item.selectedVariant ? item.selectedVariant.price : item.product.price;
     return acc + itemPrice * item.quantity;
   }, 0);
 
-  const discountAmount = discountApplied ? Math.round(subtotal * 0.1) : 0;
   const shippingFee = subtotal >= 999 || items.length === 0 ? 0 : 99;
-  const grandTotal = Math.max(0, subtotal - discountAmount + shippingFee);
-
-  const handleApplyCoupon = () => {
-    if (couponCode.trim().toUpperCase() === "TISFY10" || couponCode.trim().toUpperCase() === "SALON10") {
-      setDiscountApplied(true);
-    } else {
-      alert("Invalid code! Try 'TISFY10' for 10% off.");
-    }
-  };
+  const grandTotal = subtotal + shippingFee;
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end font-sans">
@@ -184,12 +172,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   ₹{subtotal.toLocaleString("en-IN")}
                 </span>
               </div>
-              {discountAmount > 0 && (
-                <div className="flex justify-between text-green-700 font-bold">
-                  <span>Discount</span>
-                  <span>-₹{discountAmount.toLocaleString("en-IN")}</span>
-                </div>
-              )}
               <div className="flex justify-between">
                 <span>Shipping</span>
                 <span className="font-bold text-gray-900">

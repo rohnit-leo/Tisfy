@@ -9,7 +9,7 @@ import {
   ChevronDown,
   LogOut
 } from "lucide-react";
-import { PageView, ProductCategory } from "../types";
+import { PageView, ProductCategory, SiteSettings } from "../types";
 
 interface HeaderProps {
   activeView: PageView;
@@ -23,6 +23,7 @@ interface HeaderProps {
   selectedCategory: ProductCategory;
   setSelectedCategory: (cat: ProductCategory) => void;
   user?: any;
+  siteSettings?: SiteSettings;
   onLoginClick?: () => void;
   onLogoutClick?: () => void;
 }
@@ -35,6 +36,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenSearch,
   setSelectedCategory,
   user,
+  siteSettings,
   onLoginClick,
   onLogoutClick,
 }) => {
@@ -57,12 +59,15 @@ export const Header: React.FC<HeaderProps> = ({
     setMobileMenuOpen(false);
   };
 
+  const logoUrl = siteSettings?.logoUrl || "https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/IMG_3161.PNG";
+  const announcement = siteSettings?.announcementText || "Free Shipping Above ₹999";
+
   return (
     <>
       {/* Announcement Bar */}
       <div className="bg-gray-900 text-white text-[10px] font-bold py-2 text-center tracking-widest uppercase">
         <div className="animate-marquee inline-block">
-           <span className="mx-4 flex items-center inline-flex gap-2"><Truck className="w-3 h-3" /> Free Shipping Above ₹999</span>
+           <span className="mx-4 flex items-center inline-flex gap-2"><Truck className="w-3 h-3" /> {announcement}</span>
         </div>
       </div>
 
@@ -153,9 +158,9 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <div className="h-14 sm:h-20 w-auto">
                 <img
-                  src="https://kwrv4maomvrojc0c.public.blob.vercel-storage.com/IMG_3161.PNG"
-                  alt="Tisfy Shop Logo"
-                  className="h-full w-auto object-contain grayscale"
+                  src={logoUrl}
+                  alt={siteSettings?.siteTitle || "Tisfy Shop Logo"}
+                  className="h-full w-auto object-contain max-h-16 sm:max-h-20"
                 />
               </div>
             </div>

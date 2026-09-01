@@ -196,5 +196,22 @@ export interface Order {
   totalAmount: number;
   status: "pending_payment" | "paid" | "processing" | "shipped" | "delivered" | "cancelled";
   paymentMethod: "upi" | "cod";
+  utrNumber?: string;
+  upiIdPaid?: string;
+  paymentTimestamp?: number;
   createdAt: number;
+}
+
+export interface SiteSettings {
+  id: string;
+  logoUrl: string;
+  siteTitle: string;
+  tagline: string;
+  phone: string;
+  whatsappNumber: string;
+  email: string;
+  address: string;
+  upiId: string;
+  announcementText?: string;
+  freeShippingThreshold?: number;
 }

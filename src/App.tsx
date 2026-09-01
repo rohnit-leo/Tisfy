@@ -48,7 +48,8 @@ import {
   Brand,
   CategoryItem,
   BannerItem,
-  VideoItem
+  VideoItem,
+  SiteSettings
 } from "./types";
 import {
   subscribeProducts,
@@ -56,10 +57,12 @@ import {
   subscribeBrands,
   subscribeBanners,
   subscribeVideos,
+  subscribeSiteSettings,
   seedFirestoreIfEmpty,
   INITIAL_CATEGORIES,
   INITIAL_BANNERS,
-  INITIAL_VIDEOS
+  INITIAL_VIDEOS,
+  INITIAL_SITE_SETTINGS
 } from "./services/firestoreService";
 
 import { AdminAuthModal } from "./components/AdminAuthModal";
@@ -78,6 +81,7 @@ export function App() {
   const [brands, setBrands] = useState<Brand[]>(sampleBrands);
   const [banners, setBanners] = useState<BannerItem[]>(INITIAL_BANNERS);
   const [videos, setVideos] = useState<VideoItem[]>(INITIAL_VIDEOS);
+  const [siteSettings, setSiteSettings] = useState<SiteSettings>(INITIAL_SITE_SETTINGS);
 
   // Auth State
   const [user, setUser] = useState<any>(null);
@@ -115,12 +119,17 @@ export function App() {
       if (data && data.length > 0) setVideos(data);
     });
 
+    const unsubSettings = subscribeSiteSettings((data) => {
+      if (data) setSiteSettings(data);
+    });
+
     return () => {
       unsubProducts();
       unsubCategories();
       unsubBrands();
       unsubBanners();
       unsubVideos();
+      unsubSettings();
     };
   }, []);
 
@@ -321,6 +330,7 @@ export function App() {
           selectedCategory={selectedCategory as ProductCategory}
           setSelectedCategory={(cat) => setSelectedCategory(cat as any)}
           user={user}
+          siteSettings={siteSettings}
           onLoginClick={() => setIsLoginModalOpen(true)}
           onLogoutClick={() => {
             auth.signOut();
@@ -462,6 +472,7 @@ export function App() {
               brands={brands}
               banners={banners}
               videos={videos}
+              siteSettings={siteSettings}
               setActiveView={setActiveView}
             />
           ) : (
@@ -507,11 +518,18 @@ export function App() {
 
         {activeView === "contact" && <ContactPage />}
 
-        {activeView === "history" && <HistoryPage user={user} />}
+        {activeView === "history" && (
+          <HistoryPage
+            user={user}
+            siteSettings={siteSettings}
+            onOpenLogin={() => setIsLoginModalOpen(true)}
+            onNavigate={setActiveView}
+          />
+        )}
       </main>
 
       {/* Global Footer (Hidden on Admin Page) */}
-      {activeView !== "admin" && <Footer setActiveView={setActiveView} />}
+      {activeView !== "admin" && <Footer setActiveView={setActiveView} siteSettings={siteSettings} />}
 
       {/* Product Quick View Detail Modal */}
       <ProductDetailModal
@@ -535,13 +553,15 @@ export function App() {
         }}
       />
 
-      {/* Checkout Modal */}
+      {/* Checkout Modal with Dynamic UPI QR & 10-Min Gateway */}
       <CheckoutModal
         isOpen={isCheckoutModalOpen}
         onClose={() => setIsCheckoutModalOpen(false)}
         items={cartItems}
         onClearCart={handleClearCart}
         user={user}
+        siteSettings={siteSettings}
+        onNavigate={setActiveView}
       />
 
       <LoginModal

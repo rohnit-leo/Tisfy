@@ -1,6 +1,7 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX, ShoppingBag, Sparkles } from "lucide-react";
 import { VideoItem, Product } from "../../types";
+import { resolveVideoUrl } from "../../lib/indexedDbStorage";
 
 interface VideoReelsSectionProps {
   videos: VideoItem[];
@@ -110,6 +111,17 @@ const VideoCard: React.FC<VideoCardProps> = ({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [videoSrc, setVideoSrc] = useState(video.videoUrl);
+
+  useEffect(() => {
+    let isMounted = true;
+    resolveVideoUrl(video.videoUrl).then((url) => {
+      if (isMounted) setVideoSrc(url);
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, [video.videoUrl]);
 
   const togglePlay = () => {
     if (videoRef.current) {
@@ -136,7 +148,7 @@ const VideoCard: React.FC<VideoCardProps> = ({
       {/* Video Element */}
       <video
         ref={videoRef}
-        src={video.videoUrl}
+        src={videoSrc}
         poster={video.thumbnailUrl}
         loop
         muted={isMuted}
